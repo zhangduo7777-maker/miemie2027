@@ -169,7 +169,7 @@ function recap(k, l) {
   let r = S.notes[k] || {},
     rs = records().filter((x) => (k.startsWith('W') ? week(x.d) === k.slice(1) : x.d.startsWith(k))),
     count = new Set(rs.filter(r=>r.amount>=r.t.n).map((r) => r.d)).size;
-  return periodGoalRows(k)+block(
+  return (k.startsWith('W')?B('weekHub14','这周的重点与日程 ›','soft wide',k.slice(1)):'')+periodGoalRows(k)+block(
     title('Feather', l + '计划与回顾') +
       `<p>行动 ${count} 天　·　完成 ${rs.filter((x) => x.amount >= x.t.n).length} 件　·　专注 ${sum(S.focus.filter((x) => (k.startsWith('W') ? week(x.d) === k.slice(1) : x.d.startsWith(k))).map((x) => x.min))} 分钟</p>` +
       [

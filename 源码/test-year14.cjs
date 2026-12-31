@@ -24,7 +24,7 @@ run(async({p,go,ev,date,snap})=>{
  t=Date.now();assert.equal(await ev(async()=> (await storyPages14('2027')).length),16);console.log('year story ms',Date.now()-t);
  await ev(()=>actions.garden13());await snap('全年庄园');
  await p.reload();await p.waitForSelector('.campGrid');assert.equal(await ev(()=>dayData(day).note),'末日保存校验');
- await date('2028-01-01');await ev(()=>render());await p.click('[data-a=new]');assert.equal(await ev(()=>sheet.open),false);await ev(()=>{actions.journal(day);if(!$('.paper').disabled)throw Error('2028 journal');actions.history14();if($('.paper').disabled)throw Error('backfill');actions.history14()});console.log('2028',await ev(()=>[day,today(),!!$('.p0 [data-a=history14]')]));await ev(()=>closePop());
+ await date('2028-01-01');await ev(()=>render());await p.click('[data-a=addToday]');assert.equal(await ev(()=>sheet.open),false);await ev(()=>{actions.journal(day);if(!$('.paper').disabled)throw Error('2028 journal');actions.history14();if($('.paper').disabled)throw Error('backfill');actions.history14()});console.log('2028',await ev(()=>[day,today(),!!$('.p0 [data-a=history14]')]));await ev(()=>closePop());
  await date('2027-02-01');console.log('boundaries',await ev(()=>{
  S=fresh();actions.quickStart();day=today();let g=makeGoal('规律运动',0);S.goals.push(g);let t=newTask('运动','2026-12-31',g);S.tasks.push(t);t.repeat='daily';mark(t,t.from,1);let yes=progress(goal(g.id));S.warm=false;let no=progress(goal(g.id));
  S.timer={name:'跨月专注',taskId:t.id,d:'2027-01-31',at:'23:59',since:Date.now(),past:600000,limit:0};endTimer();let f=S.focus[0];popSubmit({d:today()});

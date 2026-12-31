@@ -4,7 +4,7 @@ from build import SOURCE, APP
 SITE = SOURCE.parent / "手机部署包"
 def mobile():
     SITE.mkdir(exist_ok=True)
-    manifest = dict(name="2027 把自己重新养一遍", short_name="小羊手账",
+    manifest = dict(name="小羊手账", short_name="小羊手账",
         start_url="./", scope="./", display="standalone", lang="zh-CN",
         background_color="#fbf7e7", theme_color="#fbf7e7",
         icons=[dict(src=f"icon-{n}.png", sizes=f"{n}x{n}", type="image/png") for n in (192,512)])

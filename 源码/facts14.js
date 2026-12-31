@@ -24,11 +24,17 @@ function define14(t){
 function migrate14(s,check=b=>{if(!b)throw Error('数据不完整')}){
  const old=s.edition<14;s.facts??={};s.edition=14;
  check(s.facts&&typeof s.facts==='object'&&!Array.isArray(s.facts));
+ const pins=s.planner?.focus14;
+ if(pins!=null){
+  check(typeof pins==='object'&&!Array.isArray(pins));
+  for(const [k,a] of Object.entries(pins))check((validDay(k)||k===week(minDate))&&week(k)===k&&Array.isArray(a)&&a.every(x=>typeof x==='string'&&/^[gt]:[\w-]{1,80}$/.test(x)));
+ }
  let ids=new Set(s.tasks.map(t=>t.id));
  for(let [id,x] of Object.entries(s.facts)){
   check(/^[\w-]+$/.test(id)&&x.id===id&&validDay(x.d)&&typeof x.title==='string'&&x.m&&Object.values(x.m).every(n=>Number.isFinite(n)&&n>=0));
  }
  for(let t of s.tasks){
+  if(t.priority14!=null)check(typeof t.priority14==='object'&&!Array.isArray(t.priority14)&&Object.entries(t.priority14).every(([d,v])=>validDay(d)&&(v===1||v===0)));
   if(old)t.explicit14=true;
   define14(t);
   check(categories14.some(a=>a[0]===t.cat14)&&roles14.some(a=>a[0]===t.role14)&&(!t.parent14||ids.has(t.parent14)));
@@ -325,4 +331,3 @@ function settle14(rec){
  $('#sheet [data-a=discardTime14]').onclick=()=>{S.focus=S.focus.filter(f=>f!==rec);commit('已删除本段计时')};
  return true;
 }
-

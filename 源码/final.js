@@ -22,7 +22,7 @@ document.addEventListener('input',e=>{
 });
 function fitFinal(){
  const hero=$('.p0 .world13');
- if(!hero)return;
+ if(!hero||hero.classList.contains('campScene'))return;
  hero.classList.remove('stackFinal');
  if(innerWidth>=950&&hero.querySelector('.bubble13').offsetHeight>hero.querySelector('.frame13').offsetHeight+26)hero.classList.add('stackFinal');
 }

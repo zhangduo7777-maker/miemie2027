@@ -1,0 +1,125 @@
+.p0 .todayGrid{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:15px 20px}
+.p0 .todayGrid>section{min-width:0;width:100%;margin:0;box-shadow:0 3px #a36e352a,0 6px 12px #a36e3509}
+.p0 .campScene{display:block;border:1.6px solid #aa7952;border-radius:21px;background:#fffbef}
+.campPicture{position:relative;isolation:isolate;overflow:hidden}
+.p0 .campScene .land12.frame13{aspect-ratio:2.36;background-size:201% auto;background-position:.3% 16%}
+.p0 .campScene .frame13.zone0 .pet.companion12{width:34%;bottom:0;left:49%;padding:0}
+.p0 .campScene .stage{width:100%;aspect-ratio:1.85;border:0;border-radius:0;box-shadow:none}
+.p0 .campScene .stage.dailyScene .pet.movable{width:36%;height:auto;aspect-ratio:1;top:64%;padding:0;z-index:4}
+.campScene .stage .decor{min-height:0!important;padding:0}
+.campScene .stage.editing{aspect-ratio:1.57}
+.campScene .stage.editing .piece{padding:0}
+.p0 .campScene.near .land12.frame13,.p0 .campScene.near .stage{aspect-ratio:1.36}
+.p0 .campScene.near .land12.frame13{background-size:290% auto;background-position:11.8% 5%}
+.p0 .campScene.near .frame13.zone0 .pet.companion12,.p0 .campScene.near .stage.dailyScene .pet.movable{width:66%;top:auto;bottom:2%;left:50%;translate:-50% 0}
+.p0 .campScene .sceneSwitch,.p0 .campScene .sceneZoom,.p0 .campScene .badge12{position:absolute;z-index:6;padding:0;display:flex;align-items:center;justify-content:center;color:#57371d;background:#fff9e9f5;box-shadow:0 2px 4px #66452c32;border:1.4px solid #915e3d;border-radius:35px;top:8px;bottom:auto;height:44px;min-width:44px}
+.p0 .campScene .sceneSwitch{font-size:13px;gap:3px;left:8px;font-weight:bold;padding:0 10px 0 6px}
+.p0 .campScene .sceneZoom{right:8px}
+.p0 .campScene .badge12{right:auto;left:8px;bottom:7px;top:auto}
+.campTalk{display:flex;align-items:center;gap:10px;border-top:1px solid #bf9361;padding:0 12px;min-height:46px;overflow-wrap:anywhere}
+.campTalk .campName{padding:0 4px;color:#8a522f;max-width:30%;min-width:44px;font-weight:750;flex:none;font-size:14px;border:0}
+.campTalk .speech{flex:1;line-height:1.5;text-align:left;border-left:1px dashed #cbab85;font-size:13px;padding:0 0 0 10px;color:#59402b}
+.campControls,.campPair,.extraCamp{display:grid;gap:8px}
+.campControls{grid-template-columns:repeat(auto-fit,minmax(55px,1fr));padding:0 9px 9px}
+.campControls button,.campPair button.campAction,.extraCamp button{font-size:14px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:5px;color:#386346;border:1px solid #96ad87;border-radius:13px;background:#f2f7e8;padding:6px 3px;line-height:1.4;margin:0}
+.campPair,.extraCamp{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}
+.campPair .campAction.skipCamp{background:#fff1e7;border-color:#d9aa92;color:#8d482e}
+.campPair button.campAction{padding:10px 2px;min-height:50px}
+.campExtra{margin:12px 0}
+.campIdeas{margin-top:10px}
+.campIdeas>b{display:flex;align-items:center;gap:6px;color:#486b41;font-size:14px}
+.campIdeas .planPick{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;text-align:left;font-size:15px;font-weight:600;background:#fff5db;border:1px solid #e4c38e;border-radius:12px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
+.planPick small{display:block;color:#886034;font-weight:400;font-size:12px}
+.campGoods{grid-template-columns:repeat(3,minmax(0,1fr))}
+.campGoods img{max-height:76px;object-fit:contain}
+.agendaCard,.campTools{background:#fffdf7;border:1.6px solid #bf926a;border-radius:21px;padding:12px 13px 5px}
+.agendaHeading,.agendaHeading h2,.agendaHeading button.primary,.dayProgress,.agendaFoot,.agendaFoot button,.emptyCamp button{display:flex;align-items:center}
+.agendaHeading{justify-content:space-between;gap:4px}
+.agendaHeading h2{gap:6px;line-height:1.3;margin:0;font-size:19px}
+.agendaHeading button.primary{font-size:15px;gap:3px;margin:0;min-height:44px;padding:7px 13px}
+.dayProgress{font-size:13px;color:#77593d;gap:10px;margin:10px 2px 8px;line-height:1.4}
+.dayProgress b{color:#487049;font-weight:650}
+.dayProgress div{height:8px;flex:1;background:#f0e7d2;border-radius:8px;overflow:hidden}
+.dayProgress i{display:block;height:100%;border-radius:8px;background:#7ea268}
+.agendaItem{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;align-items:center;border-top:1px dashed #e5d6bd;padding:4px 0;margin:0 -5px}
+.agendaItem .agendaMore{touch-action:none;cursor:grab}
+.agendaItem.moving{border-radius:12px;opacity:.9}
+.agendaItem button{margin:0;padding:0;line-height:1.35}
+.agendaItem .checkToday,.agendaMore{display:grid;place-items:center;align-self:stretch}
+.checkToday span{width:26px;height:26px;display:grid;place-items:center;border:1.6px solid #849e7a;border-radius:9px;background:#f4f9e9;color:#3b734d;box-shadow:0 1px 1px #8a753122}
+.agendaItem.checked .checkToday span{background:#61825b;border-color:#61825b;color:white}
+.agendaTitle{text-align:left;overflow-wrap:anywhere;font-size:15px;min-width:0}
+.agendaTitle b{display:block;font-weight:650;color:#493226;line-height:1.46}
+.agendaTitle small{display:block;font-size:12px;font-weight:450;color:#7b654e;line-height:1.4;margin:2px 0}
+.agendaItem.checked b{color:#677a5d;text-decoration:line-through;text-decoration-color:#819678}
+.agendaMore span{color:#825f40;letter-spacing:1px;font-size:12px;background:#fbf3e4;border:1px solid #e8d7b9;border-radius:11px;padding:6px}
+.agendaCard details,.campTools details{border:0;border-top:1px dashed #e0caaf;border-radius:0;background:none;padding:0;margin:0}
+.agendaCard summary,.campTools summary{font-size:14px}
+.agendaFoot{border-top:1px dashed #e4d3bb;justify-content:space-between;gap:4px}
+.agendaFoot button{justify-content:center;gap:4px;line-height:1.3;font-size:14px;padding:0 4px;color:#3f684c;font-weight:650}
+.emptyCamp{margin:12px 0}
+.emptyCamp button{justify-content:center;font-size:14px;gap:5px}
+.emptyCamp .addBlank{width:100%;border:1px dashed #c4975d;background:#fff6dc;color:#83572e;border-radius:14px;min-height:55px}
+.campTools{padding:10px 10px 2px}
+.campTools details{margin-top:9px}
+.campTools summary{text-align:center}
+.extraCamp{margin-top:0}
+.extraCamp button{min-height:52px;font-size:14px;background:#fff6e7;color:#714a27;border:1px solid #dfbf8e;box-shadow:0 2px #ddbc8e42;justify-content:flex-start;padding-left:12px;gap:9px}
+.extraCamp button:nth-child(2),.extraCamp button:nth-child(3),.extraCamp button:nth-child(6){background:#f0f6e4;border-color:#b5c797;color:#48633a}
+@media(max-width:370px){
+ .agendaCard{padding:10px 9px 3px}.agendaHeading h2{font-size:17px}
+ .agendaHeading button.primary{padding:6px 9px;font-size:14px}
+ .agendaItem{gap:1px}.agendaFoot button,.campControls button{font-size:13px;gap:2px}
+ .campTalk{gap:5px;padding:0 6px}.campTalk .speech{font-size:12px;padding-left:5px}
+ .extraCamp button{padding-left:5px;gap:4px}
+}
+@media(min-width:760px){
+ .p0 .todayGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr}
+ .p0 .todayGrid .agendaCard{grid-column:2;grid-row:1/3;padding:16px 18px 6px}
+ .p0 .campScene .land12.frame13{aspect-ratio:1.85;background-position:.3% 2%}
+ .p0 .campScene .frame13.zone0 .pet.companion12{bottom:4%}
+ .agendaItem{padding-block:8px}.agendaTitle{font-size:16px}
+ .campTalk .speech{font-size:14px}
+}
+@media(min-width:560px) and (max-width:759px){
+ .p0 .campScene .land12.frame13{aspect-ratio:2.55}
+ .p0 .campScene .frame13.zone0 .pet.companion12{width:29%}
+}
+@media(max-height:610px) and (max-width:560px){
+ .p0 .campScene:not(.near):not(.inCabin) .land12.frame13{aspect-ratio:2.65}
+ .p0 header.row{margin-block:0 6px}
+}
+.p0 .campScene:not(.near) .sceneZoom{font-size:13px;font-weight:700;gap:4px;padding:0 10px 0 6px}
+.campScene:not(.near) .spot13[data-a=tasksJump]{top:48%!important;left:76%!important}
+.campScene:not(.near) .spot13[data-a=letters13]{top:76%!important;left:82%!important}
+.campScene:not(.near) .spot13[data-a=timer]{top:54%!important}
+.agendaTitle small .sourceLabel{font-size:12px;line-height:1.5;display:inline-block;font-style:normal;font-weight:500;padding:0 6px;background:#ffefd7;color:#834e2b;border-radius:6px;margin-right:6px}
+.agendaTitle small .sourceLabel.habitSource{background:#e5f1db;color:#43643e}
+.agendaTitle small .sourceLabel.goalSource{background:#f5e7ed;color:#8f4b5a}
+.agendaTitle small .sourceLabel.workSource{background:#e3eef9;color:#34587d}
+.agendaItem .agendaTitle{padding:2px 0}
+.agendaItem .agendaTitle small{margin:1px 0}
+.agendaItem .agendaTitle b{font-size:16px}
+.agendaHeading h2{font-size:clamp(16px,5vw,19px)}
+@media(max-width:370px){.agendaItem .agendaTitle b{font-size:15px}.campControls .sketch{display:none}}
+@media(max-width:360px){.p0 .campScene:not(.near) .sceneSwitch,.p0 .campScene:not(.near) .sceneZoom{top:3px;font-size:12px;padding:0 7px 0 5px}.p0 .campScene:not(.near) .sceneSwitch{left:4px}.p0 .campScene .sceneZoom{right:4px}}
+.p0 .campName{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.p0>header.row h1{white-space:nowrap;min-width:max-content}
+.p0>header.row .date12{white-space:nowrap}
+.p0 .campScene:not(.near) .spot13[data-a=tasksJump]{left:71%!important;top:40%!important}
+.p0 .campScene:not(.near) .spot13[data-a=letters13]{left:81%!important;top:68%!important}
+@media(max-width:370px){
+ .p0>header.row .campWeek{display:none}
+ .p0>header.row h1{font-size:16px;letter-spacing:0}
+ .p0>header.row{gap:3px}
+ .p0>header.row .date12{font-size:12px;gap:1px;padding:0}
+ .p0>header.row .balance12{font-size:13px;padding:0 4px}
+ .p0>header.row .balance12 .sketch{display:none}
+ .p0>header.row .balance12:after{content:"币"}
+}
+@media(min-width:371px) and (max-width:435px){
+ .p0>header.row{gap:4px}
+ .p0>header.row .date12{padding:0;gap:2px}
+ .p0>header.row .balance12{font-size:14px}
+ .p0>header.row h1{font-size:19px;letter-spacing:0}
+}

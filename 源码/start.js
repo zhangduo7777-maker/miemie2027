@@ -143,7 +143,7 @@ function onboarding() {
           '',
         )}</div>${B('custom', '＋ 自己写一个', 'dashed wide')}${B('finish','先从今天的小事开始','plain wide')}${B('generate', '生成我的年度蓝图 · ' + S.goals.length, 'primary wide sticky')}`,
     () =>
-      `${scheme14()}${B('finish', '去今天的营地　' + I('ArrowRight'), 'primary wide sticky')}`,
+      `${scheme14()}${B('finish', '查看今日清单　' + I('ArrowRight'), 'primary wide sticky')}`,
   ];
   return `<div class="onboard ${k === 0 ? 'welcome' : ''}">${k ? `<div class="row">${icon('backStart', 'ArrowLeft', '返回')}<h2>${h}</h2></div>` : ''}${content[k]()}</div>`;
 }

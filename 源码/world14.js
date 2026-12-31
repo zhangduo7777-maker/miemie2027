@@ -48,12 +48,13 @@ function hello14(){
  
  if(dayData(day).end14&&!dayData(day).end14.open)return '这一页已经收好了，来陪我坐坐吧。';
  const pick=idea12(),t=pick.t;
+ if(t&&priority14(t)&&!done(t,day))return '优先做「'+t.name.slice(0,16)+'」，我陪你。';
  if(t&&done(t,day))return '已经记下 '+done(t,day)+t.unit+'，接着来就好。';
- if(t?.time)return '这件事排在 '+t.time+'，准备好了就开始吧。';
+ if(t?.time)return t.time+' · '+t.name.slice(0,18)+'，一起加油。';
  if(day===today()&&memory14()&&!S.friend13?.some(f=>f.d===day))return memory14();
  if(n>=3&&pick.g){let last=linked(pick.g).filter(r=>r.d<day).sort(byDate).at(-1);if(last)return '上次是 '+md(last.d)+'，这次也陪你一起。'}
  if(n>=3)return '走过 '+a.days.length+' 个行动日了，今天你来选。';
- return ['欢迎来营地。先试一件，累了就歇歇。','嗨，我在这儿！今天一起做哪件？','信箱里有我们这一周的回忆。'][n]||'今天也见到你啦。';
+ return ['欢迎来营地，今天我陪你。','嗨，我在这儿！今天一起做哪件？','信箱里有我们这一周的回忆。'][n]||'今天也见到你啦。';
 }
 function talk(){
  if(S.step!==6)return react('wave','认识你真好！');
@@ -116,7 +117,10 @@ actions.month14=m=>{
 };
 actions.monthlyIdea14=i=>taskForm(null,'',day,false,false,'',ideasByDim[i][0]);
 actions.half14=y=>showLetter14('一月至六月',y+'H1',y+'-01-01',y+'-06-30');
-actions.weekLetter14=k=>showLetter14(md(k)+' 起的一周','W'+k,k,plus(k,6),validDay(plus(k,7))?B('choose','去下周一安排','plain wide',plus(k,7)):'');
+actions.weekLetter14=k=>{
+ showLetter14(md(weekDates14(k)[0])+' 起的一周','W'+k,k,plus(k,6),weekReview14(k));
+ $('#sheet textarea[name=reply]').dataset.week=k;
+};
 actions.yearLetter14=y=>showLetter14(y+' · 年度来信',y,y+'-01-01',y+'-12-31');
 actions.friendLetter14=()=>{let a=earnHistory().days; if(a.length>=180)showLetter14('相伴半年 · 第 180 个行动日','180',a[0].d,a[179].d,sticker13(6,115,true)+B('share','保存一起走过的留影','soft wide','company'))};
 let oldMailbox14=actions.letters13;
@@ -124,4 +128,3 @@ actions.letters13=()=>{
  oldMailbox14();let weeks=[...new Set(dates14(minDate,maxDate).map(week))].reverse(),y=day.slice(0,4);
  $('#sheet form').insertAdjacentHTML('afterbegin',B('weekLetter14','拆开这周的信','primary wide',week(day))+gap(B('journey14','十二月旅程','plain'),B('yearLetter14','年度来信','plain',y))+(phaseIndex13()===5?B('friendLetter14','相伴半年纪念信','soft wide'):'')+'<details><summary>过往来信与陪伴短句</summary>'+weeks.map(k=>B('weekLetter14',k+' 当周 ›','plain',k)).join('')+(S.friend13||[]).slice().sort(byDate).reverse().map(x=>B('journal',md(x.d)+' · '+acts14[x.i]+' '+x.n+' 次','line full',x.d)).join('')+'</details>');
 };
-

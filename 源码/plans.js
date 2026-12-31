@@ -189,6 +189,7 @@ function taskForm(old, gid = '', dt = day, habit = false, replace = false, reque
 
  ${field('做什么', input('name', replace ? '' : t.name, '例如，睡前阅读', 'required maxlength="80"'))}
  <div class="two">${field('从哪天开始', dateField('from', replace ? dt : t.from))}${field('几点做（选填）', input('time', t.time, '', 'type="time"'))}</div>
+ ${!old?'<div class="focusFlags">'+checked14('high','优先做')+checked14('weekly','当周重点')+'</div>':''}
  <details class="optionsFinal" ${habit||replace||old||gid?'open':''}><summary>重复与提醒</summary>${field(
    '重复安排',
    select(
@@ -242,7 +243,7 @@ function taskForm(old, gid = '', dt = day, habit = false, replace = false, reque
         value: lock?t.value:old&&old.g===link?.id&&old.noCredit12?0:quickCredit(f.name,link,f.credit),
       });
       if(!lock){item.explicit14=true;item.cat14=f.cat14||category14(item);item.role14=f.role14||'act';item.required14=!!f.required14;define14(item)}if(period)item.planKey=period;
-      if (!old){item.noSuggest=!!e.g?.dataset.picked;return enterTask(item)}
+      if (!old){markPriority14(item,item.from,!!f.high);item.noSuggest=!!e.g?.dataset.picked;return enterTask(item,false,!!f.weekly)}
       if(replace)S.tasks.push(item);
       if(item.stageId&&!lock&&goalStage(item))goalStage(item).review=false;
       if (!old && !habit && page!==2) delete drafts[dt];
@@ -454,7 +455,10 @@ Object.assign(actions, {
       field('移到', dateField('when', day === maxDate ? day : plus(day, 1))) + submit(),
       (f) => {
         if(done(t,day))return toast('已有进度，请先撤销打卡');
-        if (t.repeat === 'once') {t.from = f.when;delete t.auto14}
+        if (t.repeat === 'once') {
+          if(week(day)!==week(f.when)&&focusList14(week(day)).includes('t:'+v))setFocus14(week(f.when),'t:'+v,true);
+          t.from=f.when;delete t.auto14;
+        }
         else if (f.when !== day) {
           if (done(t, day)) return toast('已有打卡，请先撤销');
           if (due(t, f.when)) return toast('所选日期已有该习惯');
@@ -462,6 +466,7 @@ Object.assign(actions, {
           S.tasks.push({
             ...t,
             id: uid(),
+            high:+priority14(t),priority14:undefined,
             repeat: 'once',
             from: f.when,
             until: maxDate,

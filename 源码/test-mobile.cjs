@@ -15,21 +15,23 @@ try{
  p.setDefaultTimeout(45000);p.setDefaultNavigationTimeout(110000);let errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto('http://127.0.0.1:'+srv.address().port+'/',{waitUntil:'commit'});
  await p.waitForSelector('.welcome',{timeout:110000});console.log('loaded',await p.evaluate(()=>[hosted,!!navigator.serviceWorker,typeof structuredClone]));await p.waitForFunction(()=>offlineReady&&navigator.serviceWorker.controller!==null);
- await p.tap('[data-a=quickStart]');await p.tap('[data-a=new]');await p.fill('dialog [name=name]','读书 20 分钟');await p.tap('dialog [type=submit]');
+ await p.tap('[data-a=quickStart]');await p.tap('[data-a=addToday]');await p.fill('dialog [name=name]','读书 20 分钟');await p.tap('dialog [type=submit]');
  console.log('cached',await p.evaluate(async()=>[navigator.serviceWorker.controller?.state,!!(await caches.match('./index.html'))]));// Stop the only content source in WebKit. Playwright's offline emulation can abort even cached navigations there.
  const port=srv.address().port;
  await p.evaluate(async()=>{await caches.open('sheep13:keep');await caches.open('another-app');});
  await new Promise(resolve=>{srv.close(resolve);srv.closeAllConnections()});console.log('local site stopped');
   await p.reload({waitUntil:'domcontentloaded'});await p.waitForSelector('.campGrid');
  assert(await p.evaluate(()=>hosted&&S.tasks[0].name==='读书 20 分钟'&&document.documentElement.scrollWidth<=innerWidth));
- await p.tap('.startWatch');assert.equal(await p.inputValue('[name=duration]'),'20');assert.deepEqual(errors,[]);
+ await p.tap('.agendaMore');await p.tap('#sheet [data-a=timer]');assert.equal(await p.inputValue('[name=duration]'),'20');assert.deepEqual(errors,[]);
  await new Promise(r=>srv.listen(port,'127.0.0.1',r));upgrade=true;
  await p.evaluate(async()=>{let r=await navigator.serviceWorker.ready;await r.update()});
  async function poll(page,mode){
   for(let i=0;i<240;i++){
    const s=await page.evaluate(async()=>{let r=await navigator.serviceWorker.getRegistration();return [r?.waiting?.state,r?.active?.state,await caches.keys()]});
    if(i%20===0)console.log(mode,i,s);
-   let a=s[2];if(a.some(k=>k.endsWith(':test-update'))&&a.includes('sheep13:keep')&&a.includes('another-app')&&(mode==='waiting'?s[0]==='installed':s[1]==='activated'&&a.filter(k=>k.startsWith('sheep14:')).length===1))return;
+   let a=s[2];const update=a.find(k=>k.endsWith(':test-update'));
+   const complete=update&&await page.evaluate(async k=>(await (await caches.open(k)).keys()).length===4,update);
+   if(complete&&a.includes('sheep13:keep')&&a.includes('another-app')&&(mode==='waiting'?s[0]==='installed':s[1]==='activated'&&a.filter(k=>k.startsWith('sheep14:')).length===1))return;
    await page.waitForTimeout(250)
   }
   throw Error('Cache activation timeout '+mode)
@@ -37,7 +39,7 @@ try{
  await poll(p,'waiting');
  let context=p.context(),url=p.url(),q=await context.newPage();await p.close();
  await q.waitForTimeout(1800);
- await q.goto(url,{timeout:90000});await q.waitForSelector('.campGrid',{timeout:60000});await q.waitForFunction(()=>offlineReady);
+ await q.goto(url,{timeout:90000});await q.waitForSelector('.campGrid',{timeout:60000});await q.waitForFunction(()=>offlineReady,null,{timeout:110000,polling:500});
  await poll(q,'active');
  await q.waitForTimeout(600);let finalKeys=await q.evaluate(()=>caches.keys());console.log('cache rotation',finalKeys);assert.equal(finalKeys.filter(k=>k.startsWith('sheep14:')).length,1);assert(await q.evaluate(()=>!!S.tasks[0]));console.log('PASS phone viewport, touch, service worker, offline reload with plan, timer defaults');
 }finally{if(srv.listening)srv.close();await b.close()}

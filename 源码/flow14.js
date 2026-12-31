@@ -56,7 +56,7 @@ function cadence14(g){
  return '每周约 '+q.suggest+' '+g.unit;
 }
 function scheme14(){
- return block(title('Sun','这段时间，先照顾好一件事')+'<p>'+E(approaches[S.reason12]||'没有固定答案，先试一件你选的小事。')+'</p>'+mains14().map((g,i)=>'<div class="pace">'+rankControls14(g)+B('goal',E(g.name)+' · '+g.target+E(g.unit)+' ›','bare full',g.id)+'<p>'+E(cadence14(g))+' · '+E(next14(g))+'</p><small>精力少时，'+E(tiny14(g))+'</small></div>').join('')+'<p>完成第一件，收下'+collectionTitles[activeRoom()][0]+'、10 经验和 2 绵绵币。入住地毯与书橱已另备好。</p>')+wishList14()+warmChoice()+B('skip14','只收藏心愿，稍后再排','plain wide');
+ return block(title('Sun','选好主线，安排这一周')+'<p>'+E(approaches[S.reason12]||'今天可以安排多件，本周重点也可以多选或留空。')+'</p>'+mains14().map((g,i)=>'<div class="pace">'+rankControls14(g)+B('goal',E(g.name)+' · '+g.target+E(g.unit)+' ›','bare full',g.id)+'<p>'+E(cadence14(g))+' · '+E(next14(g))+'</p><small>精力少时，'+E(tiny14(g))+'</small>'+startCheck(g)+'</div>').join('')+'<p>完成第一件，收下'+collectionTitles[activeRoom()][0]+'、10 经验和 2 绵绵币。入住地毯与书橱已另备好。</p>')+wishList14()+warmChoice()+B('skip14','只收藏心愿，稍后再排','plain wide');
 }
 actions.skip14=()=>{if(S.step===6)return closePop();starterHome13();step(6);go(0)};
 actions.customize14=id=>{
@@ -100,6 +100,7 @@ function candidates14(){
  let a=tasksOn(day).filter(t=>{let g=goal(t.g);return !t.group14&&!complete(t,day)&&!g?.state&&!t.paused&&!t.stopped&&(!g||g.end>=day&&percent(g)<100)});
  let rank=t=>(goal(t.g)?.end||maxDate);
  if(!S.orders[day])a.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||rank(a).localeCompare(rank(b))||b.high-a.high||+!!done(b,day)-+!!done(a,day));
+ a.sort((x,y)=>Number(priority14(y))-Number(priority14(x)));
  let options=a.map(t=>({t,g:goal(t.g),name:t.name,why:done(t,day)?'接着上次的进度':t.time?'已排在 '+t.time:repeat12(t)?(day===today()?'今天的习惯':md(day)+' 的习惯'):'已在清单'}));
  let choices=mains14().filter(g=>(!g.since||g.since<=day)&&g.end>=day&&percent(g)<100&&!tasksOn(day).some(t=>t.g===g.id)&&!nextScheduled(g));
  choices.sort((a,b)=>Number(b.end===day)-Number(a.end===day)||(a.rank14===1?-1:b.rank14===1?1:0)||(linked(a).sort(byDate).at(-1)?.d||a.since||'').localeCompare(linked(b).sort(byDate).at(-1)?.d||b.since||''));
@@ -127,7 +128,9 @@ function planned14(o){
 }
 function setFirstStep(){
 
- let o=idea12(0);if(!o.t&&o.g&&!tasksOn(day).length)S.tasks.push(planned14(o));syncLife13(day);
+ for(const el of $$('.onboard [name=planToday]:checked'))addPlan(el.value);
+ for(const el of $$('.onboard [name=planWeek]:checked'))setFocus14(week(day),'g:'+el.value,true);
+ syncLife13(day);
 }
 function amount14(t){
  return t.cat14==='deposit'?'填实际金额':(done(t,day)?done(t,day)+'/':'')+need14(t,day)+(t.unit||'次');
@@ -157,18 +160,10 @@ actions.later14=()=>{let o=idea12();if(o.t)return actions.move(o.t.id);taskForm(
 function preview14(o){
  let t=planned14(o);
  pop(E(t.name),'<p>'+md(day)+' · '+E(amount14(t))+' · '+E(o.g?.name||dims[t.dim])+'</p><p>'+E(o.why)+'。'+(o.t?'沿用已有安排。':'确认后放进当天清单。')+'达标一次获得 10 经验和 2 币。</p>'+
- (o.t?(day>today()?B('edit','调整安排','primary wide',t.id):lifeButton13(t,true)+(t.n===1&&category14(t)==='other'&&!manualUnits(g)?B('tick','完成打卡','primary wide',t.id):B('quantity','记录实际量','primary wide',t.id))+B('timer','陪我专注','soft wide',t.id)):submit('确认加入 '+md(day)))+B('nextIdea14','换一件','plain wide')+(o.t?B('low13','减量或改天','plain wide',t.id):''),()=>{if(!o.t){editDay(day).return14='go';turn14=0;enterTask(t)}});
+ (o.t?(day>today()?B('edit','调整安排','primary wide',t.id):lifeButton13(t,true)+(t.n===1&&category14(t)==='other'&&!manualUnits(o.g)?B('tick','完成打卡','primary wide',t.id):B('quantity','记录实际量','primary wide',t.id))+B('timer','陪我专注','soft wide',t.id)):submit('确认加入 '+md(day)))+B('nextIdea14','换一件','plain wide')+(o.t?B('low13','减量或改天','plain wide',t.id):''),()=>{if(!o.t){editDay(day).return14='go';turn14=0;enterTask(t)}});
 }
 actions.pick12=actions.accept12=()=>preview14(idea12());
 actions.nextIdea14=()=>{turn14++;render();actions.pick12()};
-function camp12(){
- let a=tasksOn(day),tasks=a.filter(t=>!repeat12(t)),habits=a.filter(repeat12),count=tasks.filter(t=>complete(t,day)).length;
- let taskBox=block(title('ListChecks',day===today()?'今天的安排':md(day)+' 的安排',B('new','＋ 加安排','soft'))+dueFlags(day)+taskRows(tasks.filter(t=>!complete(t,day)))+
- (count?'<details class="doneList"><summary>完成 '+count+' 项 · 查看或修正</summary>'+taskRows(tasks.filter(t=>complete(t,day)))+'</details>':'')+
- gap(B('replan14',over14().length?'待调整 '+over14().length+' 件 ›':'看本周安排 ›','plain'),B('calendar12','日历 ›','outline')),'schedule');
- let habitBox=block(title('Sprout','日常习惯',B('batch','＋ 多选添加','soft'))+(habits.length?habitStrip(habits):'<div class="choices">'+habits12.slice(0,4).map(([n],j)=>B('selectSeed',n+' ＋','',j)).join('')+'</div>')+B('habitsJump','管理全部习惯 ›','outline wide'));
- return '<div class="campGrid mainCamp"><div>'+taskBox+'</div><div>'+habitBox+'</div><div>'+block('<div class="quickFinal">'+B('timer',glyph(6,24)+'专注','soft')+B(day>today()?'calendar12':'entry12',glyph(3,24)+(day>today()?'看排期':'随手记'),'soft')+B('end14',glyph(8,24)+(day===today()?'收工':md(day)+' 收工'),'soft',day)+'</div><details><summary>更多工具</summary>'+B('letters13','信箱','plain')+B('growth12','庄园与成长','plain')+B('wallet','绵绵币记录','plain')+B('time14','可用时间','plain')+'</details>','toolsFinal')+'</div></div>';
-}
 actions.time14=()=>pop(md(day)+' 有多少时间',select('q',[[0,'按计划'],[5,'约五分钟']],limit14)+submit('更新建议'),f=>{limit14=+f.q;turn14=0;closePop();render()});
 function summary14(d){
  let a=finished(d),rs=events(d),gains=S.goals.map(g=>[g,periodTotal(g,d,d)]).filter(([,n])=>n);
@@ -273,4 +268,3 @@ function weekQuota14(g,k){
  let start=Object.keys(g.quotas14||{}).filter(v=>v<=k).sort().at(-1);
  return start?g.quotas14[start]:g.weekly12;
 }
-

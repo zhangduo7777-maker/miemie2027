@@ -9,6 +9,7 @@ function reviewPanel(){
   <p>同一组 16 个问题，每个方向 2 到 10 分。${k?'显示截至所选月份最近一次复测。':'做一次复测，看看最近的变化。'}</p>
   <div class="two">${radarMonth<=mon(today())?B('reflection',S.reviews[radarMonth]?'更新本月复测':'记录这月的我','soft'):tag('未来月份') }${B('ideals',S.targets.length?'调整期待':'画出想成为的我','outline')}</div>
   ${v.length||S.targets.length?`<details><summary>看每个方向的变化</summary>${dims.map((l,i)=>gap(dimTag(i),`<small>起点 ${S.pendingBase?'—':S.base[i]}　复测 ${v[i]??'—'}　期待 ${S.targets[i]??'—'}</small>`)).join('')}</details>`:''}
+  ${reflectionHint14(radarMonth===mon(day)?day:radarMonth+'-01')}
   <h4>我的行动 · ${radarMonth.slice(0,4)} 年至 ${+radarMonth.slice(-2)} 月</h4><small>同一方向每天记一次，点开看做过的事。</small>`;
 }
 let answers11=[],q11=0;

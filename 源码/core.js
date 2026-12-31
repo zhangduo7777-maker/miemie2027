@@ -217,6 +217,7 @@ function commit(msg, undo) {
 }
 function go(n) {
   if(S.step===6 && page!==n)scroll14[page+'|'+day]=scrollY;
+  if(page===0&&n!==0){arranging=closeup=false}
   away12=false;page = n; if(n===1)radarMonth=mon(day);
   if(n===2)radarMonth=mon(day);
   focusGoal = '';

@@ -2,8 +2,8 @@ __pycache__/
 *.pyc
 *.zip
 .env*
-/???/
-/??/
+/交付包/
+/验收/
 *.log
 *.err
 node_modules/

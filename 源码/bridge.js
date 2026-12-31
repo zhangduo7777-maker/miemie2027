@@ -50,7 +50,7 @@ function suggestGoal(name){
 }
 const normName=n=>n.replace(/[\s，。！]/g,'').toLowerCase();
 function matches(t,u){return t!==u&&!u.result&&!u.spareOf&&normName(t.name)===normName(u.name)}
-function enterTask(t,independent=false){
+function enterTask(t,independent=false,pin=false){
   standard13(t,goal(t.g));define14(t);
   const same=u=>matches(t,u)||(!u.manual&&!u.result&&!u.spareOf&&u.repeat!=='once'&&t.repeat!=='once'&&themeOf(t.name)>=0&&themeOf(u.name)===themeOf(t.name)&&[0,1,2,3].includes(themeOf(t.name)));
   const existing=S.tasks.find(u=>same(u)&&!u.manual&&!u.stopped&&(due(u,t.from)||u.paused||u.repeat!=='once'&&u.until>=t.from&&t.repeat!=='once'));
@@ -64,22 +64,24 @@ function enterTask(t,independent=false){
       if(t.repeat!=='once'&&existing.repeat==='once'&&!existing.stageId&&t.from===existing.from){
         existing.repeat=t.repeat;existing.weekdays=t.weekdays;existing.until=t.until;
       }
+      if(pin)setFocus14(week(t.from),'t:'+existing.id,true);
+      if(priority14(t,t.from))markPriority14(existing,t.from,true);
       existing.paused=false;delete drafts[t.from];commit('已沿用原安排');
       if(S.step===6){day=due(existing,t.from)?t.from:existing.from;go(0)}
     });
-    $('#sheet [data-a=separate]').onclick=()=>enterTask(t,true);
+    $('#sheet [data-a=separate]').onclick=()=>enterTask(t,true,pin);
     return;
   }
   const suggestion=!independent&&!t.g&&!t.noSuggest&&suggestGoal(t.name);
   if(suggestion){
     pop('这件事也算进年度目标吗？','<p>'+E(t.name)+' → '+E(suggestion.name)+'</p><p>'+E(impact(suggestion))+'</p>'+submit('一起记录')+B('alone','只做日常','plain wide'),()=>{
-      relink(t,suggestion);enterTask(t,true);
+      relink(t,suggestion);enterTask(t,true,pin);
     });
-    $('#sheet [data-a=alone]').onclick=()=>enterTask(t,true);
+    $('#sheet [data-a=alone]').onclick=()=>enterTask(t,true,pin);
     return;
   }
   if(t.stageId&&goalStage(t))goalStage(t).review=false;
-  S.tasks.push(t);delete drafts[t.from];
+  S.tasks.push(t);if(pin)setFocus14(week(t.from),'t:'+t.id,true);delete drafts[t.from];
   if(t.time)delete S.orders[t.from];
   if(S.step===6)day=t.from;
   commit('已安排 · '+freq(t));if(S.step===6&&page!==0)go(0);

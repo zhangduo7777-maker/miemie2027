@@ -7,7 +7,7 @@ run(async({p,ev,go,snap,act,send,fill})=>{
  const backup=async()=>{const [f]=await Promise.all([p.waitForEvent('download'),ev(()=>backup())]);return fs.readFileSync(await f.path())};
  const restore=async buffer=>{await p.locator('#restore').setInputFiles({name:'copy.json',mimeType:'application/json',buffer});await send();await p.waitForSelector('#sheet',{state:'hidden'})};
  await go('#example');await ev(()=>{S.still=true;render()});
- const selectors=['[data-a=pick12]','[data-a=lifeDrink]','[data-a=fromGoal]','.paper','[data-a=roomTab]'];
+ const selectors=['.agendaHeading [data-a=addToday]','[data-a=lifeDrink]','[data-a=fromGoal]','.paper','[data-a=roomTab]'];
  const scan=async (w,k)=>{
   const result=await ev(sel=>{
    const rect=x=>x.getBoundingClientRect(),navRect=rect($('nav')),r=rect($(sel)),hero=$('.p0 .world13');
@@ -34,17 +34,17 @@ run(async({p,ev,go,snap,act,send,fill})=>{
  await act('nav',0);
  const snapshot=()=>ev(()=>[money(),xp(),progress(S.goals[2]),!!S.tasks.find(t=>t.name==='早睡').log[day],S.tasks[0].log[day],events(day).length,finished(day).length,minutes(day)]);
  let pre=await snapshot();console.log('before',JSON.stringify(pre));assert.equal(pre[0],592);assert.equal(pre[2],600);assert.deepEqual(pre.slice(5,7),[5,4]);
- await p.click('.schedule .tick');let post=await snapshot();console.log('ticket',JSON.stringify(post));assert.deepEqual(post,[594,pre[1]+10,600,false,pre[4],6,5,pre[7]]);assert(!await ev(()=>sheet.open));await photo('查票');await act('undo');assert.deepEqual(await snapshot(),pre);
+ await p.getByRole('button',{name:'打卡 查一下去海边的车票',exact:true}).click();let post=await snapshot();console.log('ticket',JSON.stringify(post));assert.deepEqual(post,[594,pre[1]+10,600,false,pre[4],6,5,pre[7]]);assert(!await ev(()=>sheet.open));await photo('查票');await act('undo');assert.deepEqual(await snapshot(),pre);
  await act('nav',3);assert((await p.innerText('.pagePaper')).includes('达标 4 件 · 部分 1 件'));await act('previous');
  await p.fill('.paper','补记十七日');await ev(()=>scrollTo(0,780));await photo('补记');assert(await ev(()=>{let r=$('main>[data-a=backToday12]').getBoundingClientRect();return r.top>=-1&&r.top<90&&r.bottom<innerHeight}));
  await act('nav',0);await act('backToday12');await reload();assert.deepEqual(await ev(()=>[day,dayData('2027-04-17').note,dayData(day).note]),['2027-04-18','补记十七日','绕了点远路，刚好赶上晚霞。']);
- await act('new');await fill('name','写明信片');await send();await act('end14');await fill('note','第一次收工');await send();await act('reopen14');await act('end14');await fill('note','更新收工');await send();
+ await act('addToday');await fill('name','写明信片');await send();await act('end14');await fill('note','第一次收工');await send();await act('reopen14');await act('end14');await fill('note','更新收工');await send();
  const copy=await backup();assert.equal(JSON.parse(copy).data.days['2027-04-18'].end14.note,'更新收工');
  console.log('history / refresh / today / plan / reopen / backup PASS');
- await p.goto('about:blank');await go();await act('quickStart');await resize(320,568);await act('new');await photo('短屏新增');
+ await p.goto('about:blank');await go();await act('quickStart');await resize(320,568);await act('addToday');await act('campFull');await photo('短屏新增');
  assert(await ev(()=>{let el=$('.taskFinal [type=submit]'),r=el.getBoundingClientRect();return r.bottom<=innerHeight&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}));
  await fill('name','运动 30 分钟');await fill('name','改成买车票');assert.equal(await p.inputValue('dialog [name=n]'),'1');await p.keyboard.press('Escape');await p.waitForSelector('#leaveFinal');await act('stayFinal');assert.equal(await p.inputValue('[name=name]'),'改成买车票');await act('close');await photo('误关保护');await act('discardFinal');assert.equal(await ev(()=>S.tasks.length),0);
- await act('new');await fill('name','去寄包裹');await send();await p.click('.schedule .tick');assert.deepEqual(await ev(()=>[money(),xp()]),[2,10]);await act('nav',3);assert((await p.innerText('main')).includes('去寄包裹'));await act('undo');assert.deepEqual(await ev(()=>[money(),xp(),events(day).length]),[0,0,0]);console.log('quick / draft / complete / diary / undo PASS');
+ await act('addToday');await fill('name','去寄包裹');await send();await p.click('.schedule .checkToday');assert.deepEqual(await ev(()=>[money(),xp()]),[2,10]);await act('nav',3);assert((await p.innerText('main')).includes('去寄包裹'));await act('undo');assert.deepEqual(await ev(()=>[money(),xp(),events(day).length]),[0,0,0]);console.log('quick / draft / complete / diary / undo PASS');
  await resize(390);await restore(copy);await reload();assert.deepEqual(await ev(()=>[dayData('2027-04-17').note,dayData('2027-04-18').end14.note,S.tasks.at(-1).name]),['补记十七日','更新收工','写明信片']);console.log('restore example snapshot PASS');
  await ev(()=>{S=fresh();actions.quickStart();day='2027-01-01';S.joined=day;S.still=true;go(0)});
  const cadence=await ev(()=>{

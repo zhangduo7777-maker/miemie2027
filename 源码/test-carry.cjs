@@ -1,6 +1,6 @@
 const {run}=require('./test14.cjs'),assert=require('node:assert/strict'),fs=require('fs');
 run(async({p,ev,go,act,fill,send})=>{
- const old=require('url').pathToFileURL(require('path').resolve('../../2027把自己重新养一遍-V14.0/交付包/2027小羊人生工作台.html')).href;
+ const old=require('url').pathToFileURL(require('path').resolve(process.env.BASE14||'../../2027把自己重新养一遍-V14.0/交付包/2027小羊人生工作台.html')).href;
  await p.goto(old);await act('quickStart');await act('new');await fill('name','给花浇水前先开窗');await fill('name','开窗通风');await send();await p.click('.schedule .tick');await act('nav',3);await p.fill('.paper','旧版中写下的晴天');
  await ev(async()=>{let id=uid();await album('put',id,atlas.hug);editDay(day).photos=[id];save()});
  const state=()=>ev(async()=>[money(),xp(),dayData(day).note,S.tasks[0].name,events(day).length,(await photo(dayData(day).photos[0])).length]);

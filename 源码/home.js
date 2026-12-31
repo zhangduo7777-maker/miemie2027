@@ -137,9 +137,9 @@ const outfitLines = [
   '雪花落在羊毛里，找不见啦。',
   '我把一小片星空穿来陪你了。',
 ];
-function stage(edit = false) {
+function stage(edit = false, camp = false) {
   let a = Object.entries(S.place).sort(([x, p], [y, q]) => layer([x, p], [y, q]));
-  return `<div class="stage ${sceneTone()} ${edit ? 'editing' : 'dailyScene'}"><img class="bg" draggable="false" src="${roomImg()}" alt="小羊的房间">${wallFrame()}${page===4?badge12():''}${a.map(([id, [x, y, angle, scale]]) => `<button type="button" class="${edit ? 'piece' : 'decor'} ${editPlace === id ? 'selected' : ''}" data-a="${edit ? 'selectPiece' : 'origin'}" data-v="${id}" aria-label="${ROOM_ITEMS[id].name}" style="left:${x}%;top:${y}%;width:${widthOf(id) * scale}%;transform:translate(-50%,-50%) rotate(${angle}deg)">${artPiece(id)}</button>`).join('')}${scenePet13(4)}${edit ? '' : B('nav', I('House', 15) + ' 小羊之家', 'visit', 4)}</div>`;
+  return `<div class="stage ${sceneTone()} ${edit ? 'editing' : 'dailyScene'}"><img class="bg" draggable="false" src="${roomImg()}" alt="小羊的房间">${wallFrame()}${page===4?badge12():''}${a.map(([id, [x, y, angle, scale]]) => `<button type="button" class="${edit ? 'piece' : 'decor'} ${editPlace === id ? 'selected' : ''}" data-a="${edit ? 'selectPiece' : 'origin'}" data-v="${id}" aria-label="${ROOM_ITEMS[id].name}" style="left:${x}%;top:${y}%;width:${widthOf(id) * scale}%;transform:translate(-50%,-50%) rotate(${angle}deg)">${artPiece(id)}</button>`).join('')}${scenePet13(4)}${edit || camp ? '' : B('nav', I('House', 15) + ' 小羊之家', 'visit', 4)}</div>`;
 }
 function conversation() {
   return `<div class="chat"><b>${E(S.pet)}</b><span class="speech" aria-live="polite">${E(greeting())}</span></div>`;
@@ -312,8 +312,8 @@ actions.orderTo = (v) => reorder(...v.split('|'));
 let drag = null,
   dragFence = 0;
 document.addEventListener('pointerdown', (e) => {
-  let b = e.target.closest('.piece,.grip');
-  if (!b || e.button || drag) return;
+  let b = e.target.closest('.piece,.grip,.agendaMore');
+  if (!b || e.button || drag || past14()) return;
   b.setPointerCapture(e.pointerId);
   drag = {
     b,
@@ -322,7 +322,7 @@ document.addEventListener('pointerdown', (e) => {
     y: e.clientY,
     p: e.pointerId,
     rect: b.closest('.stage')?.getBoundingClientRect(),
-    row: b.closest('.task'),
+    row: b.closest('.task,.agendaItem'),
   };
 });
 document.addEventListener('pointermove', (e) => {
@@ -357,7 +357,7 @@ function endDrag(e) {
     editPlace = id;
     commit(demo ? '示例布置已暂存' : '位置已保存');
   } else {
-    let target = document.elementFromPoint(e.clientX, e.clientY)?.closest('.task');
+    let target = document.elementFromPoint(e.clientX, e.clientY)?.closest('.task,.agendaItem');
     if (target) reorder(id, target.dataset.id);
     render();
   }

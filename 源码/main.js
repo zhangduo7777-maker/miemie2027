@@ -98,9 +98,9 @@ let lastCheck = -500,
   drafts = {};
 document.addEventListener('click', (e) => {
   let b = e.target.closest('[data-a]');
-  if (!b || (performance.now() < dragFence && b.matches('.grip,.piece'))) return;
+  if (!b || (performance.now() < dragFence && b.matches('.grip,.piece,.agendaMore'))) return;
   let { a, v } = b.dataset;
-  if(past14()&&['new','habit','batch','selectSeed','pick12','accept12','later14','addResult','pending14','edit','less','skipDay','withdraw14','shrink14','redeem','item','detach13','stamp13','starDay','paper12','dayNote','decal','dropPhoto','entry12','meal13','habitDetail','writeLife13','firstTask','timer','tick','quantity','lifeDrink','logMinutes','addResult','record12','cash12','entry12','mood','photo','sticker','end14','rest14','stage','meal13'].includes(a))return toast('2027 已结束，请先开启历史补记');
+  if(past14()&&['priority14','pinTask14','pinGoal14','splitToday','writeFocus14','chooseFocus14','move','sortTime','addToday','campFull','minus','pickPlan','swapToday','pauseToday','campShelf','campArrange','new','habit','batch','selectSeed','pick12','accept12','later14','addResult','pending14','edit','less','skipDay','withdraw14','shrink14','redeem','item','detach13','stamp13','starDay','paper12','dayNote','decal','dropPhoto','entry12','meal13','habitDetail','writeLife13','firstTask','timer','tick','quantity','lifeDrink','logMinutes','addResult','record12','cash12','entry12','mood','photo','sticker','end14','rest14','stage','meal13'].includes(a))return toast('2027 已结束，请先开启历史补记');
   if(a==='undo')lastTask='';
   if (a === 'tick') {
     if (lastTask === v && performance.now() - lastCheck < 275) return;

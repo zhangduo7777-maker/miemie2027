@@ -34,11 +34,11 @@ function landscape(i,hello=false){
 }
 function villageRender(){
  let nav=[0,2,1,3,4].map((k,i)=>B('nav','<span>'+glyph(i,34)+'</span>'+['营地','探索','养成','手账','小家'][i],page===k?'active':'',k,page===k?'aria-current="page"':'')).join('');
- let head=page===0?B('pickDay',md(day)+' 周'+wd[wk(day)]+' '+I('CalendarDays',15),'date12'):B('changeDate12',md(day),'plain');
+ let head=page===0?B('pickDay',md(day)+'<span class="campWeek">周'+wd[wk(day)]+'</span>'+I('CalendarDays',15),'date12'):B('changeDate12',md(day),'plain');
  let shareKind=['company',growTab===2?'radar':'week','plan',['year','month','week','journal'][mode],'room'][page];
  let view=[camp12,garden12,blueprint,book,home][page]();
  app.innerHTML='<nav><div class="brand">'+glyph(23,38)+'<b>小羊手账<small>2027 · 羊年</small></b></div>'+nav+'<div class="sideFoot">'+B('settings',I('Settings')+' 设置','plain')+'</div></nav><main class="p'+page+'">'+(demo?B('exit','示例手账 · 退出示例　×','demo wide'):'')+(S.timer?B('timer','专注计时','floating','','id="running"'):'')+
- '<header class="row"><h1>'+(!page&&day!==today()?md(day)+' 营地':places12[page])+'</h1>'+head+B('openTreats',glyph(15,23)+money(),'balance12')+icon('share','Image','保存分享图',shareKind)+icon('settings','Settings','设置与备份')+'</header>'+(day!==today()?B('backToday12',(day>today()?'仅排期 ':'补记 ')+day+' · 回到今天','soft wide'):'')+(page===4?B('chooseHome','换房间','soft'):landscape(page))+view+'</main>';
+ '<header class="row"><h1>'+(!page&&day!==today()?(day>today()?'计划营地':'补记营地'):places12[page])+'</h1>'+head+B('openTreats',glyph(15,23)+money(),'balance12')+icon('share','Image','保存分享图',shareKind)+icon('settings','Settings','设置与备份')+'</header>'+(day!==today()?B('backToday12',(day>today()?'仅排期 ':'补记 ')+day+' · 回到今天','soft wide'):'')+(page===4?B('chooseHome','换房间','soft'):page===0?'':landscape(page))+view+'</main>';
 }
 const habits12=[['喝水',8,'杯',5],['拉伸',5,'分钟',6],['早睡',1,'次',8],['阅读',10,'页',7],['散步',15,'分钟',6],['记账',1,'次',9],['写作',15,'分钟',11],['整理房间',1,'次',4],['联系家人',1,'次',12],['学单词',10,'个',16]];
 function habitIcon(t){return habits12.find(x=>t.name.includes(x[0]))?.[3]??[6,12,16,9,12,12,7,23][t.dim]??23}

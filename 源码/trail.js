@@ -1,6 +1,6 @@
 // Keep practice, actual outcomes, and stage sign-off separate.
 const blockers=['想做的事太多','总没有整块时间','目标太大，无从下手','累了就不想动','总忘记','暂时说不上来'];
-const approaches=['每天先选一件，其他心愿放在探索里。','先试短一点的版本，再决定要不要继续。','把心愿拆到只需要一个动作。','给自己留一个低负担的选项。','把行动放进固定时段，打开页面时提醒你。','先试一次，再找适合自己的节奏。'];
+const approaches=['标出想优先做的事，其他安排也会留在清单里。','先试短一点的版本，再决定要不要继续。','把心愿拆到只需要一个动作。','给自己留一个低负担的选项。','把行动放进固定时段，打开页面时提醒你。','先试一次，再找适合自己的节奏。'];
 function orderedDims(){return dims.map((_,i)=>i).sort((a,b)=>(S.base[a]||0)-(S.base[b]||0))}
 function lookBack(){
  let i=orderedDims()[0],j=S.answers[i*2]>S.answers[i*2+1]?1:0;
@@ -70,9 +70,9 @@ function explorePage(){
  let a=activeGoals().filter(g=>exploreTab===2?isJourney(g):g.rank14).sort((a,b)=>a.rank14-b.rank14),projects=activeGoals().filter(isJourney);
  let body=exploreTab===1?sides12():exploreTab===3?challengePage():
  '<div class="layout"><div>'+(exploreTab===2?gap('<h2>分阶段的项目</h2>',B('project12','＋ 新增项目','primary')):'')+
- (a.length?a.map(g=>block(B('goal',gap(dimTag(g.dim),'<strong>'+goalLabel(g)+' ›</strong>')+'<h3>'+E(g.name)+'</h3>'+meter(percent(g))+gap('<small>'+progress(g)+' / '+g.target+' '+E(g.unit)+'</small>','<small>至 '+md(g.end)+'</small>'),'full bare',g.id)+stepButton(g)+'<details class="manageFinal"><summary>管理'+(g.rank14?'主线 '+g.rank14:'项目')+' · 拆解、节奏与排序</summary>'+rankControls14(g)+weeklyGoal12(g)+(percent(g)<100?gap(B('smaller','拆成小事 ›','plain',g.id),B('rhythm12','每周节奏 ›','plain',g.id)):'')+'</details>')).join(''):
+ (a.length?a.map(g=>block(B('goal',gap(dimTag(g.dim),'<strong>'+goalLabel(g)+' ›</strong>')+'<h3>'+E(g.name)+'</h3>'+meter(percent(g))+gap('<small>'+progress(g)+' / '+g.target+' '+E(g.unit)+'</small>','<small>至 '+md(g.end)+'</small>'),'full bare',g.id)+stepButton(g)+pinGoalButton14(g)+'<details class="manageFinal"><summary>管理'+(g.rank14?'主线 '+g.rank14:'项目')+' · 拆解、节奏与排序</summary>'+rankControls14(g)+weeklyGoal12(g)+(percent(g)<100?gap(B('smaller','拆成小事 ›','plain',g.id),B('rhythm12','每周节奏 ›','plain',g.id)):'')+'</details>')).join(''):
  block('<p>'+(exploreTab===2?'把复杂心愿分成几个阶段，每个阶段都能继续拆小。':'想改变哪件事？小羊准备了一些起点。')+'</p><div class="choices">'+(exploreTab===2?['去旅行','开始副业','换份工作']:['规律运动','读完12本书','存下第一笔钱']).map(s=>B('chooseGoal12',s,'',s)).join('')+'</div>'))+
- (exploreTab===0?wishList14():'')+(!exploreTab&&projects.length?B('exploreTab','分阶段项目 · '+projects.length+' 个 ›','soft wide',2):'')+shelved()+'</div><div><details class="compareFinal"><summary>查看全年、本月和本周安排</summary>'+tabs('period12',['全年','本月','本周'],period12)+
+ (exploreTab===0?B('weekHub14','查看本周重点与排期 ›','soft wide')+wishList14():'')+(!exploreTab&&projects.length?B('exploreTab','分阶段项目 · '+projects.length+' 个 ›','soft wide',2):'')+shelved()+'</div><div><details class="compareFinal"><summary>查看全年、本月和本周安排</summary>'+tabs('period12',['全年','本月','本周'],period12)+
  (periodGoalRows(k)||block('给 '+md(day)+' 安排第一步，进度会出现在这里。'))+'</details>'+warmChoice()+B('share','保存年度蓝图','outline wide','plan')+'</div></div>';
  return tabs('exploreTab',['主线','支线','项目','挑战'],exploreTab)+body;
 }
@@ -132,6 +132,9 @@ function sample12(){
  S.tasks[3].log[day]={title:'喝水',amount:3,value:0,dim:0};
  S.days[day].note='绕了点远路，刚好赶上晚霞。';S.days[day].weather='晴';
  S.focus.at(-1).taskId=S.tasks[4].id;S.focus.at(-1).name='睡前阅读';
+ for(const [name,time,dim] of [['发本周项目进度给客户','10:30',2],['下班取快递','18:00',7]]){S.tasks.push(define14(Object.assign(newTask(name,day),{time,dim})))}
+ setFocus14(week(day),'g:'+sport.id,true);
+ S.tasks.at(-2).high=1;
  for(let name of ['拉伸','早睡']){
   let t=newTask(name,day);Object.assign(t,{repeat:'daily',dim:0});if(name==='拉伸')t.log[day]={amount:1,value:0,title:name,dim:0};S.tasks.push(t);
  }
@@ -144,4 +147,3 @@ function weeklyGoal12(g){
  return '<div class="weekly12">'+gap('<b>本周 '+n+' / '+g.weekly12+' '+E(g.unit)+'</b>',n>=g.weekly12?'✓ 达成':'还差 '+rounded(g.weekly12-n)+' '+E(g.unit))+meter(n/g.weekly12*100)+'</div>';
 }
 actions.dropWeekly=id=>{rememberQuota14(goal(id),0);delete goal(id).weekly12;commit('已取消每周目标，保留已有安排')};
-

@@ -6,8 +6,8 @@ from pathlib import Path
 SOURCE = Path(__file__).resolve().parent
 RELEASE = SOURCE.parent / "交付包"
 APP = RELEASE / "2027小羊人生工作台.html"
-STYLES = ["theme","garden","companion","story","year","ten","eleven","village","spring","fourteen","final"]
-SCRIPTS = "line-art illustration core pins puppet frames companion moment weekly start plans book home output year keepsakes ledger rhythm nest print bridge reflection memoir device village trail garden12 links13 path13 world13 journal13 facts14 flow14 world14 pages14 final main".split()
+STYLES = ["theme","garden","companion","story","year","ten","eleven","village","spring","fourteen","final","camp","focus"]
+SCRIPTS = "line-art illustration core pins puppet frames companion moment weekly start plans book home output year keepsakes ledger rhythm nest print bridge reflection memoir device village trail garden12 links13 path13 world13 journal13 facts14 flow14 world14 pages14 final camp focus main".split()
 FLIP_NAMES = ["hug","berry","clip","denim","raincoat","sailor","wool","acorn","crown","mint","lavender","cocoa","ballet","glasses","pumpkin","winter","night"]
 ART_NAMES = set("room sea moon sheep dress furn coast cosmos cabin6 season60 season61 season62 season63".split())
 
