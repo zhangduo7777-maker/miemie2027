@@ -1,0 +1,97 @@
+.doll {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  transform-origin: 50% 91%;
+  pointer-events: none;
+}
+.brand .doll {
+  flex: 0 0 52px;
+}
+.doll .actualPet {
+  width: 100%;
+  display: block;
+}
+.doll .inkFrame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.doll.inMotion .actualPet {
+  opacity: 0;
+}
+.doll .sheepPin {
+  position: absolute;
+  width: 21.3%;
+  top: var(--pin-y, 17.5%);
+  left: var(--pin-x, 8.5%);
+  filter: drop-shadow(0 1px 1px #5b321a40);
+}
+.pet .doll img {
+  animation: none;
+}
+.pet,
+.pet:active {
+  overflow: visible;
+  transform: none;
+}
+.pet:not(.movable) {
+  position: relative;
+}
+.petToken {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  top: 40%;
+  width: 17%;
+  left: 83%;
+  filter: drop-shadow(0 2px 1px #5b321a27);
+}
+.petToken:nth-child(odd) {
+  left: -8%;
+  width: 14%;
+  top: 34%;
+}
+.wardTip {
+  padding: 10px 13px;
+  background: #f7ecd5;
+  border-radius: 13px;
+  font-size: 14px;
+  color: var(--green);
+  line-height: 1.65;
+  margin: 12px 0;
+}
+.wardTip small {
+  font-size: 12px;
+}
+.forSale small {
+  color: #905126;
+}
+.homelayout .tabs button {
+  white-space: nowrap;
+  font-size: clamp(11px, 3.1vw, 14px);
+  padding: 9px 3px;
+}
+.goods .forSale img {
+  opacity: 1;
+}
+.tryOn {
+  width: 158px;
+}
+.stage .pet.movable {
+  width: 34.5%;
+  top: 66%;
+  touch-action: pan-y;
+}
+.stage .petToken {
+  animation: none;
+}
+.speech {
+  min-width: 0;
+  line-height: 1.55;
+}
+.pet {
+  -webkit-tap-highlight-color: transparent;
+}

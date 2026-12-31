@@ -1,0 +1,201 @@
+.earned {
+  margin: 2px 0 4px;
+}
+.earned button {
+  display: block;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 3px 0;
+  color: #397858;
+  word-break: break-word;
+}
+.earned .recordNow {
+  color: #a55128;
+  font-weight: 700;
+}
+.earned .goalTrace {
+  color: #706044;
+}
+.weekIntro {
+  background: linear-gradient(137deg, #fffdf4, #faefdb);
+  position: relative;
+}
+.weekIntro .doll,
+.finishFocus .doll {
+  width: 76px;
+  flex-shrink: 0;
+}
+.weekIntro .grow {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.weekIntro h3 {
+  margin: 5px 0;
+  line-height: 1.55;
+}
+.daySteps {
+  display: flex;
+  gap: 6px;
+  margin: 14px auto 16px;
+}
+.daySteps button {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 2px 5px;
+  background: #f4ebd8;
+  color: #8f7862;
+  border-radius: 14px;
+}
+.daySteps .lit {
+  background: #dcebd3;
+  color: var(--green);
+}
+.daySteps span,
+.daySteps .stamp {
+  position: static;
+  width: 27px;
+  height: 27px;
+  line-height: 27px;
+  font-weight: 700;
+  transform: none;
+  opacity: 1;
+}
+.weekIntro .primary {
+  font-size: 14px;
+  white-space: nowrap;
+  padding: 10px 13px;
+}
+.memoryDates {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.memoryDates .plain {
+  padding: 5px;
+}
+#weekOptions {
+  min-width: 0;
+}
+#weekOptions select {
+  max-width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+#weekOptions label {
+  min-width: 0;
+  font-size: 13px;
+  margin: 7px 0;
+}
+#weekOptions .two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wishIcon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.chosenGoal {
+  background: #ffedc7;
+}
+.previewCard[aria-busy='true'] {
+  opacity: 0.47;
+}
+.previewCard:empty {
+  min-height: 90px;
+}
+#sheet .previewCard:has(+ #weekOptions) canvas {
+  max-height: 40vh;
+}
+@media (max-width: 450px) {
+  .weekIntro .doll {
+    width: 60px;
+  }
+  .daySteps {
+    gap: 3px;
+  }
+  .weekIntro h3 {
+    font-size: 16px;
+  }
+  .weekIntro .spread {
+    flex-wrap: wrap;
+  }
+  .weekIntro .primary {
+    font-size: 13px;
+  }
+  .schedule .links {
+    gap: 10px;
+  }
+  .chosenGoal {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  body > #notice.show {
+    bottom: auto;
+    top: calc(10px + env(safe-area-inset-top));
+    font-size: 13px;
+    line-height: 1.55;
+    padding: 10px 14px;
+  }
+  .browse h3 {
+    font-size: 15px;
+    text-align: center;
+  }
+  .earned button {
+    padding: 4px 0;
+  }
+}
+#sheet:has(#weekOptions) [data-a='png'] {
+  position: static;
+  bottom: 0;
+  margin-bottom: 0;
+  margin-top: 8px;
+}
+#sheet:has(#weekOptions) {
+  max-height: 95dvh;
+  padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+}
+#sheet:has(#weekOptions) .top {
+  margin-bottom: 0;
+}
+#sheet .previewCard:has(+ #weekOptions) canvas {
+  max-height: clamp(214px, 36dvh, 400px);
+}
+#weekOptions label {
+  margin: 5px 0;
+}
+#weekOptions select,
+#weekOptions > input {
+  padding: 7px 10px;
+  min-height: 40px;
+}
+#weekOptions .spread label {
+  min-height: 34px;
+  gap: 6px;
+}
+#weekOptions + small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#weekOptions > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+#weekOptions > label select {
+  margin: 0;
+}
+@media (max-width: 360px) {
+  #weekOptions .spread {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+}

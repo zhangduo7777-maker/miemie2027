@@ -1,0 +1,103 @@
+/* Shared controls and readable touch targets */
+main button:not(.piece):not(.pet):not(.movable):not(.monthDay),dialog button,main summary,dialog summary{min-height:44px}
+button:focus-visible,summary:focus-visible{outline:3px solid #24725d;outline-offset:2px}
+main button.plain,dialog button.plain{color:#29664f;font-weight:650;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#83aa94;text-decoration-thickness:1px}
+main button.soft,main button.outline,dialog button.soft,dialog button.outline{color:#265b46;border:1.4px solid #78a488;background:#eff7e8;border-radius:14px}
+main button.outline,dialog button.outline{background:#fffdf5}
+main button.primary,dialog button.primary,.bubble13 button.go12{background:#ffcf65;color:#513214;border:1.5px solid #9c672e;box-shadow:0 2px #bd8441;border-radius:15px;font-weight:750}
+button:disabled{opacity:.65;cursor:default;box-shadow:none}
+main button.danger,dialog button.danger{color:#9a3a27;background:#ffede5;border:1px solid #d3937d;border-radius:14px}
+main summary,dialog summary{color:#305e4d;padding:11px 4px;cursor:pointer;font-weight:650;line-height:1.5}
+main>button[data-a=backToday12]{position:sticky;top:0;z-index:12;background:#fff1c8;color:#693e1f;border-color:#b4824b;box-shadow:0 3px 7px #57391c20}
+html{scroll-padding:54px 0 94px}
+#sheet{scroll-padding:65px 0 84px}
+#sheet .taskFinal>button[type=submit]{position:sticky;bottom:0;z-index:3;box-shadow:0 2px #bc7738,0 10px 0 10px #fffaf0,0 -6px 16px #805c2926}
+.taskFinal details{background:#f2f6eb;border:1px solid #afc6a7;border-radius:14px;padding:0 11px;margin:9px 0}
+.taskFinal summary{font-size:14px}
+.taskFinal details[open]{padding-bottom:10px}
+#leaveFinal{padding:15px;background:#fff0cf;border-radius:16px;text-align:center}
+#leaveFinal button{margin:8px 5px 0}
+#notice.show{display:flex;gap:8px;align-items:center;justify-content:center;max-width:min(94vw,530px);width:max-content;white-space:normal;line-height:1.5;padding:8px 14px;overflow-wrap:anywhere}
+#notice.show button{min-height:44px;min-width:55px;margin:0;flex:none;border:1px solid #ffebaf;border-radius:12px}
+.p0 .world13.stackFinal{display:block}
+.p0 .world13.stackFinal .bubble13{border:0;border-top:1px solid #bd956c;flex-direction:row;gap:8px}
+.p0 .bubble13 .row:last-child button.plain{color:#436953;font-size:14px;padding:4px 8px}
+.p0 .bubble13 .idea14{margin:3px 0}
+.p0 .world13{margin-bottom:12px}
+.p0 .campGrid{display:grid;gap:12px 18px}
+.p0 .campGrid>div:nth-child(3){grid-row:1;grid-column:1/-1}
+.p0 .campGrid>div:nth-child(2){grid-row:auto}
+.p0 .campGrid .toolsFinal{margin:0;background:#f9f6e9;border:1px solid #c6ba97;padding:8px 10px;border-radius:19px}
+.quickFinal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.quickFinal button.soft{display:flex;align-items:center;justify-content:center;gap:5px;font-size:15px;font-weight:bold;padding:6px 3px;line-height:1.35;margin:0}
+.quickFinal button:nth-child(2){background:#fff1df;border-color:#d4a178;color:#784521}
+.quickFinal button:nth-child(3){background:#f3eef9;border-color:#b19dc1;color:#604975}
+.toolsFinal summary{text-align:center;padding:11px 2px 6px;font-size:14px}
+.toolsFinal details[open] button{width:50%}
+.p0 .task .tickWord{font-size:12px;white-space:nowrap;color:#22593d}
+@media(min-width:540px){
+ .toolsFinal{display:grid;grid-template-columns:1fr 110px;align-items:center}
+ .toolsFinal:has(details[open]){display:block}
+}
+@media(min-width:950px){
+ main>button[data-a=backToday12]{top:83px}
+ html{scroll-padding-top:138px}
+ .p0 .bubble13{padding:12px 18px;gap:6px}
+ .p0 .bubble13 .speech{font-size:16px;margin:2px 0}
+ .p0 .campGrid>div:nth-child(2){grid-row:2;grid-column:2}
+}
+
+
+.p0 .campGrid .toolsFinal{min-height:0}
+.toolsFinal details{margin:0;background:none;padding:0;border:0}
+.p0 .tick,.p1 .tick{width:44px;height:44px;min-width:44px;flex:none;border-radius:14px}
+.p0 .task:not(.done) .tick,.p1 .task:not(.done) .tick{background:#eff8e5;border:1.5px solid #699a77}
+.manageFinal,.compareFinal{background:#f3f6ea;padding:0 10px;border-radius:14px;margin:10px 0 0}
+.manageFinal[open],.compareFinal[open]{padding-bottom:12px}
+.p2 .layout button[data-a=goal].bare{padding:0}
+.p2 .layout button[data-a=goal] h3{margin:6px 0}
+.p2 .layout .nextStep{margin:8px 0 2px}
+.p1 .tiles12{margin-top:0}
+.noteFinal{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:3px 0 8px;color:#67442d;flex-wrap:wrap}
+.noteFinal small{font-size:12px;color:#3c634e}
+.p3 .journal>.pagePaper:first-child{margin-top:0}
+.p3 .pagePaper .paper{scroll-margin:16px 0}
+.p4 .goods button.on{border:2px solid #4c886a;background:#e4f4da}
+.p4 .goods .locked small{color:#704931}
+.p4 .goods button.locked{opacity:.88}
+@media(max-width:520px){
+ .p0 .bubble13 .grow{min-width:0}
+ .p0 .bubble13 .row{gap:4px}
+ .p0 .bubble13 .row button{padding:6px 8px}
+ .p0 .bubble13 .row:last-child{margin-top:4px}
+ .p0 .campGrid .toolsFinal{padding-bottom:2px}
+ main .world13:not(.hello13) .bubble13 .go12{max-width:43%}
+}
+
+
+.p0 .quickFinal.futureFinal{grid-template-columns:1fr}
+.p2 .layout .nextStep{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:9px 12px}
+.p2 .layout .nextStep small{flex:none}
+.p2 .layout .nextStep b{margin:0}
+.p2 .layout button[data-a=fromGoal]{font-weight:700;background:#e5f4db;border-color:#71a17c}
+main .icon,dialog .icon,main .task>button:not(.tick){min-width:40px}
+@media(max-width:375px){
+ main header.row{gap:3px}
+ main header h1{font-size:17px}
+ .quickFinal button.soft{font-size:14px;gap:3px}
+ .quickFinal button.soft svg{width:20px}
+ #notice.show{flex-wrap:wrap;gap:3px}
+}
+
+
+#sheet:has(#leaveFinal) form,#sheet:has(#leaveFinal) .top{display:none}
+#leaveFinal>div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+#sheet #leaveFinal button{margin:0;min-height:44px;padding:8px 14px}
+main header.row button[data-a=share],main header.row button[data-a=settings],main .frame13 button[data-a=play12],main .frame13 button[data-a=letters13]{min-width:44px;min-height:44px}
+@media(max-width:375px){
+ main header.row{flex-wrap:wrap}
+ main header.row button.date12{font-size:12px;padding:0 2px}
+ main header.row button.balance12{padding:0 4px}
+ main header.row button[data-a=share],main header.row button[data-a=settings]{padding:4px}
+}
+

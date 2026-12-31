@@ -1,0 +1,38 @@
+const {chromium,webkit}=require("playwright"),{pathToFileURL}=require('url'),path=require('path'),fs=require('fs'),assert=require('node:assert/strict');
+const wk=process.argv.includes('wk'),dest=path.resolve('../验收'),file=pathToFileURL(path.resolve(process.env.HTML14||'../交付包/2027小羊人生工作台.html')).href;
+async function run(fn){
+ fs.mkdirSync(dest,{recursive:true});
+ const b=await(wk?webkit.launch():chromium.launch({channel:'msedge'})),p=await b.newPage({viewport:{width:390,height:844},hasTouch:true,acceptDownloads:true});
+ let errors=[];p.on('pageerror',e=>{errors.push(e.message);console.log('ERROR',e.stack?.slice(0,400))});p.on('console',m=>{if(['error','log'].includes(m.type()))console.log(m.text().slice(0,480))});
+ p.setDefaultTimeout(12000);p.setDefaultNavigationTimeout(90000);
+ let ev=(f,x)=>p.evaluate(f,x),go=async(s='')=>{await p.goto(file+s);await p.waitForSelector('.campGrid,.welcome,.onboard',{timeout:60000})},act=(a,v)=>p.locator('[data-a="'+a+'"]'+(v===undefined?'':'[data-v="'+v+'"]')).first().click(),snap=async(s,fullPage=false)=>{await p.screenshot({path:path.join(dest,s+'.jpg'),quality:84,timeout:60000,fullPage})},send=()=>p.locator('#sheet [type=submit]').first().click(),fill=(k,v)=>p.fill('dialog [name='+k+']',String(v)),date=d=>p.clock.setFixedTime(new Date(d+'T13:00:00'));
+ try{console.log(wk?'WebKit':'Edge',b.version(),file);await date('2027-01-09');await fn({p,b,ev,go,act,snap,send,fill,date});assert.deepEqual(errors,[]);console.log('PASS')}finally{await b.close()}
+}
+module.exports={run,file,dest};
+if(require.main===module)run(async({p,ev,go,act,snap,send,fill})=>{
+ await go();await act('quickStart');await snap('空营地');
+ await ev(()=>{
+ const test=(k,x,w)=>{console.log(k,JSON.stringify(x));if(JSON.stringify(x)!==JSON.stringify(w))throw Error(k+' expected '+JSON.stringify(w))};
+ const reset=()=>{closePop();day=today();S=fresh();S.base=Array(8).fill(5);S.step=6;S.still=true;page=0;focusGoal='';turn14=0;growTab=0;mode=3;starterHome13();save();render()};
+ const add=(name,dim)=>{let g=makeGoal(name,dim);S.goals.push(g);rank14();return g};
+ const plan=(name,g,n=1,unit='次',other={})=>{let t=define14(Object.assign(newTask(name,day,g),{n,unit,explicit14:true},other));S.tasks.push(t);return t.id};
+ const submit14=(fields={})=>{let form=$('#sheet form');if(!form)throw Error('no form');for(let [k,v] of Object.entries(fields)){let el=form.querySelector('[name="'+k+'"]');if(!el)throw Error(k+' missing '+sheet.innerText);if(el.type==='checkbox')el.checked=v;else el.value=v}if(!form.checkValidity())throw Error(form.querySelector(':invalid')?.outerHTML);form.requestSubmit()};
+ const count=id=>progress(goal(id)),stat=id=>[count(id),money(),xp(),outdoor(0).n,walkMinutes(day)];
+ reset();let g=add('规律运动',0),i=g.id,t=plan('运动 30 分钟',g,30,'分钟');actions.nav(1);actions.lifeTool(0);actions.quantity(t);submit14({num:5});go(0);test('F01 partial',[...stat(i),app.innerText.includes('17%'),info14(task(t),day).includes('25分钟')],[0,0,0,0,5,true,true]);actions.less(t);submit14({q:5});test('T03 light',stat(i),[0,2,10,0,5]);actions.undo();actions.quantity(t);submit14({num:25,append:true});test('T03 30',stat(i),[1,2,10,1,30]);
+ actions.stamp13(trophies13().findIndex(r=>r[1].includes('冬雪')));submit14();editDay(day).note='私人文字';editDay(day).stickers=['hug'];actions.withdraw14(t);submit14();test('F14',[money(),trophies13().length,!!dayData(day).seal13,dayData(day).note,dayData(day).stickers.length,!!S.place.plant],[0,0,false,'私人文字',1,false]);
+ reset();g=add('读完12本书',6);i=g.id;t=plan('睡前阅读',g,20,'分钟');let j=plan('阅读',g,10,'页');S.focus.push({taskId:t,d:day,min:5,name:'阅读',at:'11:00'});actions.quantity(t);submit14({num:20,refs:true});actions.quantity(j);submit14({measure1:10});test('F03',[studyMinutes(day),events(day).length,complete(task(t),day),complete(task(j),day),money(),count(i)],[20,1,true,true,2,0]);actions.quantity(t);submit14({measure2:1,book:'小书'});test('book',count(i),1);let j2=plan('另一次阅读',goal(i),10,'分钟');actions.quantity(j2);submit14({num:10});test('separate',money(),4);actions.quantity(t);$('#sheet [data-a=match14]').click();submit14();test('merge',[money(),events(day).length,count(i)],[2,1,1]);actions.relink(j2);submit14({dest:''});submit14();test('relink',count(i),1);
+ reset();g=add('每天喝够水',0);t=plan('喝水',g,8,'杯');actions.tick(t);actions.batch();for(let i of [0,1,3])$('#sheet [name=items][value="'+i+'"]').checked=true;submit14();test('water',[S.tasks.length,done(task(t),day),money()],[3,1,0]);actions.lifeDrink();submit14({num:8});test('8/8',[money(),outdoor(2).n],[2,1]);
+ reset();g=add('记录心情',1);i=g.id;t=plan('记录心情',g);actions.journal(day);let a=$('.paper');a.value='明天记得取快递';a.dispatchEvent(new Event('input',{bubbles:true}));test('F02',[money(),count(i)],[0,0]);actions.mood('hug');test('F16',[money(),count(i),$('.balance12').innerText],[2,1,'2']);actions.mood('hug');submit14();test('mood revert',[money(),count(i),dayData(day).note],[0,0,'明天记得取快递']);S.unlink13=true;actions.mood('sad');test('off',money(),0);
+ reset();g=add('存下第一笔钱',3);i=g.id;t=plan('存一笔钱',g);actions.tick(t);actions.pending14(t);test('F10 pending',money(),0);actions.tick(t);submit14({num:500});test('500',[money(),count(i),percent(goal(i))],[2,500,5]);actions.quantity(t);submit14({num:400});submit14();test('400',[money(),count(i),percent(goal(i)),periodTotal(goal(i),'2027-01-01','2027-01-31')],[2,400,4,400]);
+ plan('记账');for(let type of ['1','-1']){actions.cash12();submit14({type,amount:70,what:'流水'});test('cash',[money(),count(i)],[4,400])}for(let z of [4,2]){actions.dropCash('0');submit14();test('drop',money(),z)}
+ for(let k of ['sleep','weight']){actions.record12(k);submit14({value:k==='sleep'?'23:00':'60'})}actions.meal13();submit14({text:'一餐'});test('measure',[money(),walkMinutes(day)],[2,0]);
+ for(let order of [0,1]){
+ reset();g=add('减肥塑形',0);i=g.id;t=plan('做一次喜欢的运动',g);let lines=[task(t).name,'晚饭后散步 15 分钟','准备明天的运动鞋'];actions.smaller(i);submit14({lines:(order?lines.reverse():lines).join('\n')});submit14();test('F06',S.tasks.length,3);let walk=S.tasks.find(t=>t.name.includes('散步')),shoe=S.tasks.find(t=>t.name.includes('鞋'));mark(shoe,day,1);test('prep',stat(i),[0,2,10,0,0]);mark(task(walk.id),day,15);test('F04 F05',[...stat(i),complete(task(t),day),events(day).length],[1,4,20,1,15,true,2])}
+ reset();g=add('规律运动',0);i=g.id;g.weekly12=2;let cash=add('存下第一笔钱',3),book=add('读完12本书',6);S.goals.forEach(g=>g.since='2027-01-01');for(let d of ['2027-01-04','2027-01-05']){day=d;mark(task(plan('散步',goal(i),30,'分钟')),d,30)}day=today();render();test('F07 F08',[idea12(0).g.name,idea12(1).g.name],[cash.name,book.name]);console.log('F09',$('.bubble13').innerText);actions.rhythm12(i);console.log('F18',sheet.innerText);closePop();actions.end14();submit14();actions.reopen14();actions.end14();submit14({note:'今天'});test('close',[dayData(day).end14.note,money()],['今天',4]);
+ reset();for(let name of ['给爸妈做一本人生相册','录一段方言故事']){actions.guide14();let el=$('#sheet [name=name]');el.value=name;el.dispatchEvent(new Event('change'));submit14();let g=S.goals.at(-1);console.log('F11',g.first13,g.stages.map(z=>z.s).join(' → '));actions.fromGoal(g.id);submit14();if(!S.tasks.some(t=>t.name===g.first13))throw Error('custom')}
+ let a1=plan('运动鞋',null,1,'次',{cat14:'other',role14:'act'});mark(task(a1),day,1);test('F17',[walkMinutes(day),outdoor(0).n],[0,0]);test('validation',validate(structuredClone(S)).edition,14);
+ for(let i of [0,2,1,3,4]){go(i);talk();console.log('F12',i,$('.speech').innerText)}
+ actions.trick12('3');S.friend13.forEach(x=>x.d=plus(day,-1));go(0);console.log('F13',$('.speech').innerText);save();
+ });
+ await p.reload();await p.waitForSelector('.campGrid');assert.equal(await ev(()=>money()),2);
+});

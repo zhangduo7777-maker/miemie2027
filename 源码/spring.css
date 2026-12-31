@@ -1,0 +1,68 @@
+.world13{border:2px solid #ad8056;border-radius:23px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px;background:#fffaf0}
+.world13.hello13{border:0;margin:0;border-radius:0}
+.world13 .land12.frame13,.front .world13 .land12.frame13{position:relative;aspect-ratio:16/9;width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background-image:url("@@world13@@");background-size:201% 201%;background-position:.3% .3%;overflow:hidden}
+.world13 .frame13.zone1{background-position:99.7% .3%}
+.world13 .frame13.zone2{background-position:99.7% 99.7%}
+.world13 .frame13.zone3{background-position:.3% 99.7%}
+.world13 .frame13 .pet.companion12:not(.movable),.front .world13 .frame13 .pet.companion12:not(.movable){position:absolute;width:calc(25% + var(--p)*.58%);height:auto;aspect-ratio:1;bottom:10%;left:49%;right:auto;translate:-50%;filter:drop-shadow(0 3px 2px #6d380e38);background:none;cursor:pointer}
+.world13 .frame13.zone3 .pet.companion12:not(.movable){left:54%;bottom:6%}
+.world13 .frame13.zone1 .pet.companion12:not(.movable){left:44%}
+.world13 .frame13 .pet:before{content:"";position:absolute;width:66%;height:10%;border-radius:50%;background:#68361147;left:17%;bottom:4%;filter:blur(1px);z-index:-1}
+.art13{width:var(--art);height:auto;aspect-ratio:1;display:inline-block;flex:none;background-size:400% 400%;background-repeat:no-repeat;pointer-events:none;vertical-align:middle;clip-path:inset(1%)}
+.lamb13{background-image:url("@@lamb13@@")}
+.orchard13{background-image:url("@@orchard13@@")}
+.berry13>.doll .actualPet,.berry13>.doll .inkFrame{opacity:0!important}
+.berry13 .sheepPin{z-index:5;position:absolute!important;top:11%!important;left:65%!important;width:19%!important}
+.berry13>.lamb13{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.berry13>.doll{position:relative;z-index:2}
+.stage.editing .pet.movable{width:26%;height:auto;aspect-ratio:1;top:68%;left:50%;padding:0;z-index:4}
+.p4 .stage{aspect-ratio:1.57}
+.away12 .stage.editing .pet.movable{top:78%;left:89%;width:18%;pointer-events:none}
+.held13{position:absolute;bottom:15%;left:50%;translate:-50%;z-index:3}
+.spot13{position:absolute;translate:-50% -50%;border:0;padding:0;width:44px;height:44px;color:#ffdb56;font-size:23px;background:transparent;text-shadow:0 0 2px #6f3f08,0 0 9px #fff}
+.spot13 span{display:inline-block;-webkit-text-stroke:1.25px white;filter:drop-shadow(0 1px 2px #8a4e13)}
+.spot13:hover span,.spot13:focus-visible span{scale:1.35}
+.bubble13,.paperHead13{display:flex;align-items:center;gap:10px;padding:11px 14px;min-width:0}
+.bubble13{border-top:1px solid #bb9260;font-size:14px;font-weight:600}
+.bubble13 .petname13,.bubble13 .hint13{font-size:12px;color:#915431;padding:0;min-height:22px;display:block;text-align:left}
+.bubble13 .hint13{color:#347457}
+.bubble13 .go12{flex:none;margin:0;padding:9px 12px}
+.bubble13 .speech,.paperHead13 b{display:block;overflow-wrap:anywhere}
+.petname13{max-width:100%;overflow-wrap:anywhere}
+.prizes13{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px}
+.prizes13 button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;background:#fff6dd;border:1px solid #dec29e;border-radius:16px;font-size:13px;overflow-wrap:anywhere}
+.prizes13 small{font-size:11px}
+.map13{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));isolation:isolate;position:relative;background:radial-gradient(ellipse at center,#e4ed98,#bfd587 85%);border-radius:18px;overflow:hidden;margin:10px 0;padding:12px 4px;gap:14px 0}
+.map13:before{content:"";position:absolute;width:130%;height:28%;top:35%;left:-20%;border:15px solid #fae3ae;border-radius:50%;z-index:-1;transform:rotate(-5deg)}
+.map13 .plot{padding:0;display:flex;flex-direction:column;align-items:center}
+.map13 .art13{width:94%;max-width:108px;filter:drop-shadow(1px 2px 1px #62451c3b)}
+.map13 .plot span{font-size:clamp(10px,2.5vw,13px);font-weight:700;padding:2px 4px;border:1px solid #b9915d;border-radius:8px;background:#fff7dc}
+.paperHead13{padding:6px;gap:6px;font-size:13px}
+.paperHead13 button{flex:none;font-size:12px}
+.pagePaper{border-radius:16px;overflow:hidden;padding:8px;border:1px solid #c7a77a}
+.pagePaper .paper{background:repeating-linear-gradient(transparent 0 31px,#96642430 31px 32px)!important;line-height:32px;padding:4px 10px;border:0}
+.pagePaper.paper0,.prizes13 .paper0{background:linear-gradient(130deg,#ffeadf,#fffbf2 66%,#ffd4c9)}
+.pagePaper.paper1,.prizes13 .paper1{background:linear-gradient(160deg,#dceabb,#fffdf0 53%,#e0edcb)}
+.pagePaper.paper2,.prizes13 .paper2{background:linear-gradient(135deg,#ceebf8,#fffdf2 48%,#cfeeee)}
+.pagePaper.paper3,.prizes13 .paper3{background:linear-gradient(140deg,#d9d5fc,#fff9f2 65%,#e7ccf0)}
+.pagePaper.paper4,.prizes13 .paper4{background:linear-gradient(150deg,#ffecae,#fff9e7 55%,#ffdfa2)}
+.mini13{width:74px;height:74px;border-radius:16px;object-fit:cover}
+@media(min-width:950px){
+ .world13:not(.hello13){display:grid;grid-template-columns:minmax(0,59%) minmax(0,41%)}
+ .bubble13{border:0;border-left:2px solid #bd956c;flex-direction:column;justify-content:center;align-items:start;gap:20px;padding:clamp(20px,3.5vw,52px);background:radial-gradient(#c1864521 .8px,transparent 1px) 0 0/16px 16px,#fffbef}
+ .bubble13 .grow{flex:none;max-width:100%}
+ .bubble13 .speech{font-size:clamp(16px,1.45vw,21px);line-height:1.6;margin:8px 0}
+ .bubble13 .petname13,.bubble13 .hint13{font-size:15px}
+ .bubble13 .go12{font-size:16px;padding:11px 20px}
+}
+@media(max-width:375px){.bubble13{padding:8px 10px;font-size:13px}.bubble13 .go12{padding:7px;font-size:12px}.prizes13{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:no-preference){
+ .spot13 span{animation:shiny13 2s infinite ease-in-out}
+ .freshGift13{animation:gift13 1.1s 3}
+ .berry13[data-gesture=happy] .lamb13,.berry13[data-gesture=cake] .lamb13{animation:hop13 .55s ease-out}
+ @keyframes shiny13{50%{scale:.72;opacity:.8}}
+ @keyframes hop13{50%{translate:0 -13%}}
+ @keyframes gift13{50%{scale:1.18;filter:drop-shadow(0 0 7px #ffdd3d)}}
+}
+
+.chat>b{flex-shrink:0;max-width:32%;overflow-wrap:anywhere}

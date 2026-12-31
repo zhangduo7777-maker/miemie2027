@@ -1,0 +1,107 @@
+/* Companion, goals and journal share one quiet paper palette. */
+.yearHeader,.yearHeader button,.track,.goalWin,.shelfTip{display:flex;align-items:center}
+.yearHeader{gap:8px}
+.yearHeader button{font-size:13px;font-weight:650;gap:5px;padding:8px 12px;border-radius:24px;white-space:nowrap}
+.daysMark,.goalWin{color:#34674e;background:#e1edd7}
+.coinsMark{color:#87511d;background:#ffe9ae}
+.yearStrip{background:#fffdf5;border:1px solid #e7ddbd;box-shadow:0 3px 9px #68481708;border-radius:19px;padding:8px 16px 13px;margin:12px 0}
+.yearStrip .plain{font-size:14px;font-weight:700;gap:6px}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(25%,1fr));gap:13px;margin-top:2px}
+.track{flex-wrap:wrap;justify-content:space-between;gap:3px;text-align:left;font-size:13px;font-weight:600;min-width:0}
+.track span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.track b{font-size:12px;color:var(--t)}
+.track .meter{width:100%;margin:3px 0 0;height:7px;background:#edeadf}
+.track .meter b{background:var(--t)}
+.quickLink{padding:0 5px 5px}
+.quickLink select{margin:3px 0;font-size:14px;padding:7px}
+.task .linkedGoal{color:#38664e;font-weight:600;text-align:left}
+.task .links button{font-size:13px;min-height:30px;color:#49624a}
+.task .links .danger{color:#994a31}
+.task .grow{overflow-wrap:anywhere}
+.task .tick,.routeRow .tick{width:29px;height:29px;border-color:#689578;flex-shrink:0}
+.done .tick,.passed .tick{background:#44825c;color:white}
+.task.done .earned .trace{font-weight:600}
+.task.done .earned .goalTrace{font-weight:500}
+.schedule .add{background:#f5efd8;border:1px solid #e9dfb9}
+.schedule .add input{min-width:0}
+.schedule .cap .tag{font-weight:700;background:#e1ecd5;color:#30664e}
+#zlist{counter-reset:z}
+.zrow{margin:6px 0;gap:8px;counter-increment:z}
+.zrow span::before{content:counter(z);font-weight:700;color:#527957}
+.zrow input{margin:0;flex:1;min-width:0}
+.zrow .plain{min-height:34px;min-width:32px}
+.routeRow{padding:13px 9px;border-bottom:1px dashed #d9d1b6}
+.routeRow:last-child{border-bottom:none}
+.routeRow.current{background:#f4f4dd;border-radius:15px}
+.routeRow .plain{padding:7px 0 2px 36px;text-align:left}
+.routeRow b,.routeRow small,.originLine b,.originLine small{display:block;overflow-wrap:anywhere}
+.routeRow small,.originLine small{margin:4px 0}
+.goalWin{padding:14px;gap:8px;border-radius:15px;margin:10px 0}
+.originLine{padding:15px;background:#f8efd5;border-radius:18px;margin-bottom:15px}
+.stampGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:15px 0 20px}
+.stampGrid button{background:#f0efdf;border-radius:17px;padding:6px 0}
+.stampGrid .lit{background:#ffedc3}
+.stampGrid img,.myTreats img{width:52px;height:52px;display:block;margin:auto}
+.stampGrid button:not(.lit) img{filter:grayscale(.7);opacity:.55}
+.stampGrid small{display:block;font-size:11px}
+.stampGrid b{font-size:13px}
+.shelfTip{font-size:13px;color:#6c563b;margin:12px 0}
+.myTreats{margin-top:20px}
+.myTreats .empty{background:#faf2da;border-radius:22px;padding:23px}
+.myTreats .empty .plain{font-size:15px;margin-top:10px}
+.myTreats button:disabled{opacity:.55;cursor:default}
+.myTreats .treat{margin:10px 0}
+.treat b,.treat small,.grow,.card h2,.card h3,.goalWin,dialog h2{overflow-wrap:anywhere}
+.treat .meter{margin:8px 0}
+.giftDay{position:absolute;top:3px;right:3px;color:#a46128}
+.on .giftDay{color:#fff6d6}
+.homelayout .estate .spread{flex-wrap:wrap}
+@media(min-width:950px){
+.dailyTop{min-width:0}
+.daily .hero{margin-bottom:10px}
+.daily .yearStrip{margin-bottom:0}
+.daily .datecard{margin-top:0}
+.schedule .links{gap:16px}
+.task .tick{width:31px;height:31px}
+.schedule .tools .plain{font-size:14px}
+}
+@media(max-width:600px){
+header.row{gap:6px}
+.yearHeader{gap:4px}
+.yearHeader button{font-size:12px;padding:7px 8px;gap:3px}
+.yearStrip{padding:4px 11px 10px;margin:8px 0}
+.yearStrip .plain{font-size:13px;padding:3px 0}
+.tracks{gap:10px}
+.track{font-size:12px;display:block}
+.track span{display:block}
+.track b{font-size:11px;display:inline-block;vertical-align:middle}
+.track .meter{display:inline-block;vertical-align:middle;width:calc(100% - 36px);margin:0 0 0 4px;height:6px}
+.daily .hero{margin-bottom:6px}
+.task .links{flex-wrap:wrap;row-gap:0}
+.routeRow .soft{font-size:13px;padding:8px}
+.giftDay{right:1px;top:0}
+}
+@media(max-width:385px){.yearHeader button{padding:6px;font-size:11px}.yearHeader .daysMark svg{display:none}header.row h1{font-size:20px}.daily .yearStrip .plain{min-height:26px}}
+@media(prefers-reduced-motion:no-preference){
+.task.done .tick svg{animation:markIn .28s ease-out}
+@keyframes markIn{from{transform:scale(.6)}70%{transform:scale(1.25)}}
+}
+
+.dateToggle{display:none}
+@media(max-width:600px){
+  .daily .datecard{position:relative;margin:8px 0}
+  .daily .dateToggle{display:flex;position:absolute;top:6px;right:25%;font-size:12px}
+  .daily .datecard:not(.showDates) .week{display:none}
+  .daily .schedule{margin:8px 0;padding:10px 13px}
+  .daily .schedule .add{margin:4px 0 0}
+  .daily .cap h3{font-size:17px}
+  .daily .yearStrip{position:relative;padding:9px 11px}
+  .yearStrip .spread .plain:first-child{display:none}
+  .daily .yearStrip .spread .plain:last-child{position:absolute;right:9px;top:11px;font-size:0;min-height:27px}
+  .daily .yearStrip .spread .plain:last-child:after{content:'›';font-size:19px}
+  .daily .tracks{margin:0 17px 0 0}
+  .daily .tracks:before{content:'我的 2027';font-weight:700;font-size:11px;color:#407252;position:absolute;left:11px;top:6px}
+  .daily .yearStrip{padding-top:22px}
+  .daily .datecard .spread .plain:first-child{font-size:12px}
+}
+@media(max-width:355px){.daily .dateToggle{right:24%;font-size:11px}.daily .datecard .spread .plain:first-child{font-size:11px}}
