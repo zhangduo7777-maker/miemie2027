@@ -203,6 +203,7 @@ app.innerHTML = '<div class="loading">小羊在开窗…</div>';
 loadArt()
   .then(loadFolios)
   .then(init)
+  .then(()=>{try{firstVisit14.init()}catch(err){console.warn(err)}})
   .catch((e) => {
     app.textContent = '小羊插画未能加载，请用最新版浏览器打开。';
     console.error(e);

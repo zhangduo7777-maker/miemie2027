@@ -1,4 +1,4 @@
-const prefix='sheep14:'+self.registration.scope+':',version=prefix+'defd96df80a0e39c';
+const prefix='sheep14:'+self.registration.scope+':',version=prefix+'2c23d11dd160f159';
 const files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(k=>new URL(k,self.registration.scope).href);
 
 // Keep the previous worker and its cache in service until every new resource

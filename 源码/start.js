@@ -128,7 +128,7 @@ function onboarding() {
     ][k];
   let content = [
     () =>
-      `<div class="front">${landscape(0,true)}</div><div class="intro"><small>2027　 ·　 MY LITTLE YEAR</small><h1>${h}</h1><p>把新年心愿拆成今天能做的小事，一起养大这只羊。</p>${B('step', '回顾我的 2026　' + I('ArrowRight'), 'primary wide', 1)}${B('quickStart','先记今天，稍后复盘','soft wide')}${B('demo', '先逛逛示例手账', 'plain wide')}${B('import', '恢复已有存档', 'plain wide')}${B('recovery','本机恢复点','plain wide')}</div>`,
+      `<div class="front">${landscape(0,true)}</div><div class="intro"><small>2027　 ·　 MY LITTLE YEAR</small><h1>${h}</h1><p>把新年心愿拆成今天能做的小事，一起养大这只羊。</p>${B('step', '回顾我的 2026　' + I('ArrowRight'), 'primary wide', 1)}${B('quickStart','先记今天，稍后复盘','soft wide')}${B('teach14',glyph(3,22)+' 新手教学','plain wide')}${hosted?B('desktop14','添加到桌面 ›','plain wide'):''}${B('demo', '先逛逛示例手账', 'plain wide')}${B('import', '恢复已有存档', 'plain wide')}${B('recovery','本机恢复点','plain wide')}</div>`,
     () =>
       `<p>想想过去一年，选最接近自己的感受。　${qPage + 1} / 4</p>${meter(25 * qPage + 25)}${quiz(S.answers, qPage)}${B('nextQ', qPage === 3 ? '看看我的起点' : '下一页', 'primary wide')}`,
     () =>
@@ -152,6 +152,7 @@ function step(n) {
   save();
   render();
   window.scrollTo(0, 0);
+  if(n===6)firstVisit14.camp();
 }
 Object.assign(actions, {
   demo() {

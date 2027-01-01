@@ -64,6 +64,7 @@ const srv=http.createServer((req,res)=>{
   // Allow the waiting worker to activate after the old tab closes, as in test-mobile.
   await blank.waitForTimeout(1800);
   let q=await open();await q.waitForSelector('.agendaCard');
+  assert.equal(await q.locator('#firstGuide[open]').count(),0);
   assert.equal(await q.title(),'小羊手账');
   const after=await state(q);
   for(const k of Object.keys(before))assert.deepEqual(after[k],before[k],'inconsistent '+k);

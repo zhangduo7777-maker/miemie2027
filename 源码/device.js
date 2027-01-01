@@ -95,7 +95,7 @@ if(hosted&&'serviceWorker' in navigator){
   sw.ready.then(refreshOffline).catch(()=>{});
   addEventListener('pageshow',refreshOffline);
   refreshOffline();
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();devicePrompt=e});
+
 }
 function queueSafetyCopy(raw){
   if(demo||S.step!==6)return;
@@ -148,10 +148,9 @@ actions.clearCopies=()=>ask('清除全部本机恢复点？','保留正式手账
   try{await flushCopy();await album('delete',recoveryKey);closePop();toast('已清除')}catch{toast('清除失败')}
 });
 actions.phoneHelp=()=>pop('手机与离线使用',
-  (hosted?'<p id="offlineLabel14">'+(offlineReady?'离线资源已就绪。':'请联网等待首次加载完成，再打开这里确认离线状态。')+'</p><p>iPhone 请用 Safari 打开网址，选择分享，再选添加到主屏幕。安卓请在浏览器菜单里选择安装或添加到桌面。</p>'+(devicePrompt?B('installApp','添加到桌面','soft wide'):''):
+  (hosted?'<p id="offlineLabel14">'+(offlineReady?'离线资源已就绪。':'请联网等待首次加载完成，再打开这里确认离线状态。')+'</p>'+B('desktop14','查看桌面使用指引','soft wide'):
   '<p>当前是离线单文件版。手机需用支持本地网页与存储的浏览器打开。若系统只提供文件预览，请使用部署后的网址。</p>')+
   '<p>各设备分别保存，换设备、切换浏览器或添加到桌面前，先导出备份，再在新入口恢复。没有云同步。</p>');
-actions.installApp=async()=>{if(devicePrompt){await devicePrompt.prompt();devicePrompt=null;closePop()}};
 function devicePanel(){
   if(demo)return '';
   let last;try{last=localStorage.getItem(key+'.export')}catch{}

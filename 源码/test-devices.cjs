@@ -22,7 +22,8 @@ const srv=http.createServer((q,r)=>{
   const press=async s=>touch?p.locator(s).first().tap():p.locator(s).first().click();
   const act=a=>press('[data-a='+a+']');
   await p.goto('http://127.0.0.1:'+srv.address().port+'/',{waitUntil:'commit'});
-  await act('quickStart');await act('addToday');await p.fill('dialog [name=name]','下午取快递');await p.check('dialog [name=weekly]');
+  await press('#firstGuide .gdFoot [data-guide=exit]');
+  await act('quickStart');await press('#firstGuide .gdFoot [data-guide=exit]');await act('addToday');await p.fill('dialog [name=name]','下午取快递');await p.check('dialog [name=weekly]');
   await press('dialog [type=submit]');await act('tick');
   const inspect=async label=>{
    const result=await p.evaluate(()=>{

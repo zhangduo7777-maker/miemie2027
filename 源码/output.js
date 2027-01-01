@@ -561,7 +561,7 @@ Object.assign(actions, {
   settings() {
     pop(
       '我的设置',
-      profileFields()+(demo?'':B('demo','先逛逛独立示例','plain wide'))+B('scheme14','我的养成方案','plain wide') + (S.pendingBase?B('resumeBase','补上我的 2026 复盘','soft wide'):'')+
+      (demo?'':B('teach14',glyph(3,24)+' 新手教学','soft wide')+(hosted?B('desktop14','添加到桌面 ›','outline wide'):''))+profileFields()+(demo?'':B('demo','先逛逛独立示例','plain wide'))+B('scheme14','我的养成方案','plain wide') + (S.pendingBase?B('resumeBase','补上我的 2026 复盘','soft wide'):'')+
         `<label class="row"><input type="checkbox" name="still" ${S.still ? 'checked' : ''}>小羊保持静止，轻点仍能聊天</label>` +
         submit() +warmChoice()+devicePanel()+
         `<hr><p>V14.0 最终版 · 数据保存在当前浏览器和文件路径下。更换设备或移动文件前，请先备份。</p>${demo ? B('exit', '退出示例', 'primary wide') : B('backup', '备份全部记录', 'soft wide') + B('import', '恢复已有存档', 'plain wide')}`,

@@ -5,7 +5,7 @@ SITE = SOURCE.parent / "手机部署包"
 def mobile():
     SITE.mkdir(exist_ok=True)
     manifest = dict(name="小羊手账", short_name="小羊手账",
-        start_url="./", scope="./", display="standalone", lang="zh-CN",
+        start_url="./", scope="./", related_applications=[dict(platform="webapp",url="./manifest.webmanifest",id="./")], display="standalone", lang="zh-CN",
         background_color="#fbf7e7", theme_color="#fbf7e7",
         icons=[dict(src=f"icon-{n}.png", sizes=f"{n}x{n}", type="image/png") for n in (192,512)])
     page=APP.read_text(encoding="utf-8").replace("<title>",'<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>')
