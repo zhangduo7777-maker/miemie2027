@@ -4,6 +4,47 @@ let devicePrompt,offlineReady=false,copyJob=Promise.resolve(),copyTimer,copyData
 if(hosted&&'serviceWorker' in navigator){
   const sw=navigator.serviceWorker;
   let pending,attempt=0;
+  function confirmReady(){
+    offlineReady=true;
+    clearTimeout(pending);
+    const label=document.getElementById('offlineLabel14');
+    if(label)label.textContent='离线资源已就绪。';
+  }
+  // A newly activated WebKit worker may control the page before it replies.
+  let repairing=false;
+  async function verifyLocalShell(worker,token,repair){
+    if(repairing)return;
+    repairing=true;
+    try{
+      const reg=await sw.getRegistration();
+      if(!reg||reg.waiting||reg.installing||worker.state!=='activated')return;
+      const prefix='sheep14:'+reg.scope+':';
+      const names=(await caches.keys()).filter(k=>k.startsWith(prefix));
+      if(names.length!==1)return;
+      const paths=[names[0].startsWith(prefix+'cf-')?'./':'index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+      let cache=await caches.open(names[0]);
+      // After an upgrade WebKit can acknowledge puts on an empty cache
+      // without retaining them. Reopen only this site's empty shell.
+      if(repair&&navigator.onLine&&!(await cache.keys()).length){
+        if(token!==attempt||worker!==sw.controller||reg.waiting||reg.installing)return;
+        await caches.delete(names[0]);
+        cache=await caches.open(names[0]);
+      }
+      for(const path of paths){
+        const url=new URL(path,reg.scope).href;
+        if((await cache.match(url))?.ok)continue;
+        if(!repair||!navigator.onLine||token!==attempt)return;
+        const r=await fetch(url,{cache:'reload'});
+        if(!r.ok||r.redirected)return;
+        const bytes=await r.arrayBuffer();
+        if(!bytes.byteLength||token!==attempt||reg.waiting||reg.installing||worker!==sw.controller)return;
+        if(path===paths[0]&&!new TextDecoder().decode(bytes.slice(-96)).trim().endsWith('</html>'))return;
+        await cache.put(url,new Response(bytes,{headers:{'Content-Type':r.headers.get('Content-Type')}}));
+        if(!(await cache.match(url))?.ok)return;
+      }
+      if(token===attempt&&worker===sw.controller&&!reg.waiting&&!reg.installing)confirmReady();
+    }catch{}finally{repairing=false}
+  }
   function refreshOffline(){
     clearTimeout(pending);
     let token=++attempt;
@@ -12,19 +53,18 @@ if(hosted&&'serviceWorker' in navigator){
       if(token!==attempt)return;
       const worker=sw.controller;
       if(worker&&worker.scriptURL===new URL('./sw.js',location.href).href){
-        worker.postMessage({type:'check14',token});
+        if(n===3||n===6||n===14)verifyLocalShell(worker,token,n>=6);
+        try{worker.postMessage({type:'check14',token})}catch{}
       }
-      if(n<12)pending=setTimeout(()=>probe(n+1),Math.min(350*n+200,3000));
+      if(n<15)pending=setTimeout(()=>probe(n+1),Math.min(350*n+200,3000));
     }
     probe(0);
   }
   sw.addEventListener('message',e=>{
     if(e.data?.type!=='ready14'||e.data.token!==attempt||e.source!==sw.controller)return;
-    offlineReady=!!e.data.ready;
-    if(offlineReady)clearTimeout(pending);
-    const label=document.getElementById('offlineLabel14');
-    if(label&&offlineReady)label.textContent='离线资源已就绪。';
+    if(e.data.ready)confirmReady();
   });
+  sw.startMessages?.();
   sw.addEventListener('controllerchange',refreshOffline);
   let installing=false,retryTimer,retries=0;
   function retryShell(){
