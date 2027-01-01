@@ -1,4 +1,4 @@
-const prefix='sheep14:'+self.registration.scope+':',version=prefix+'a1ad5404c41d5df3';
+const prefix='sheep14:'+self.registration.scope+':',version=prefix+'40921a13662acd86';
 const files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(k=>new URL(k,self.registration.scope).href);
 
 // Keep the previous worker and its cache in service until every new resource
@@ -11,6 +11,8 @@ async function prepareShell(){
     if(!r.ok||r.redirected)throw Error('Resource unavailable: '+url);
     const body=await r.arrayBuffer();
     if(!body.byteLength)throw Error('Empty resource: '+url);
+    if(url===files[0]&&!new TextDecoder().decode(body.slice(-96)).trim().endsWith('</html>'))
+      throw Error('Incomplete page');
     await cache.put(url,new Response(body,{headers:{'Content-Type':r.headers.get('Content-Type')}}));
     if(!(await cache.match(url)))throw Error('Resource not persisted: '+url);
   }

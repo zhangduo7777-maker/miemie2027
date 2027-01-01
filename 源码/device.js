@@ -26,7 +26,32 @@ if(hosted&&'serviceWorker' in navigator){
     if(label&&offlineReady)label.textContent='离线资源已就绪。';
   });
   sw.addEventListener('controllerchange',refreshOffline);
-  sw.register('./sw.js').then(refreshOffline).catch(()=>{});
+  let installing=false,retryTimer,retries=0;
+  function retryShell(){
+    if(installing||!navigator.onLine)return;
+    clearTimeout(retryTimer);
+    installing=true;
+    sw.register('./sw.js').then(reg=>{
+      refreshOffline();
+      const worker=reg.installing;
+      if(worker)worker.addEventListener('statechange',()=>{
+        if(worker.state==='redundant'&&!sw.controller)scheduleRetry();
+      });
+      else if(!sw.controller&&!reg.active&&!reg.waiting)scheduleRetry();
+    }).catch(scheduleRetry).finally(()=>{installing=false});
+  }
+  function scheduleRetry(){
+    if(retries>=3||sw.controller)return;
+    clearTimeout(retryTimer);
+    retryTimer=setTimeout(retryShell,[3000,12000,30000][retries++]);
+  }
+  function reconnect(){
+    if(!sw.controller){retries=0;retryShell()}
+    else if(!offlineReady)refreshOffline();
+  }
+  addEventListener('online',reconnect);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reconnect()});
+  retryShell();
   sw.ready.then(refreshOffline).catch(()=>{});
   addEventListener('pageshow',refreshOffline);
   refreshOffline();

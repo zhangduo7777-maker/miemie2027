@@ -11,6 +11,8 @@ async function prepareShell(){
     if(!r.ok||r.redirected)throw Error('Resource unavailable: '+url);
     const body=await r.arrayBuffer();
     if(!body.byteLength)throw Error('Empty resource: '+url);
+    if(url===files[0]&&!new TextDecoder().decode(body.slice(-96)).trim().endsWith('</html>'))
+      throw Error('Incomplete page');
     await cache.put(url,new Response(body,{headers:{'Content-Type':r.headers.get('Content-Type')}}));
     if(!(await cache.match(url)))throw Error('Resource not persisted: '+url);
   }
