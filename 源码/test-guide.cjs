@@ -4,6 +4,10 @@ const fs=require('node:fs'),http=require('node:http'),path=require('node:path');
 const serve=http.createServer((req,res)=>{
  const f=req.url.split('?')[0].slice(1)||'index.html';
  const type={'index.html':'text/html; charset=utf-8','manifest.webmanifest':'application/manifest+json','sw.js':'application/javascript','icon-192.png':'image/png','icon-512.png':'image/png'}[f];
+ if(/^media\/[a-zA-Z0-9_-]+\.(webp|json)$/.test(f)){
+   res.setHeader('Content-Type',f.endsWith('webp')?'image/webp':'application/json');
+   return fs.createReadStream('../手机部署包'+'/'+f).pipe(res);
+ }
  if(!type){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',type);fs.createReadStream('../手机部署包/'+f).pipe(res);
 });

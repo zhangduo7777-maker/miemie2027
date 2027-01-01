@@ -205,7 +205,8 @@ loadArt()
   .then(init)
   .then(()=>{try{firstVisit14.init()}catch(err){console.warn(err)}})
   .catch((e) => {
-    app.textContent = '小羊插画未能加载，请用最新版浏览器打开。';
+    app.innerHTML='<div style="margin:20vh auto;padding:24px;text-align:center"><p>小羊手账暂时没有打开。请保留网站数据，重新加载试试。</p><button class="primary">重新加载</button></div>';
+    app.querySelector('button').onclick=()=>location.reload();
     console.error(e);
   });
 setInterval(tickTime, 500);

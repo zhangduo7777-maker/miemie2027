@@ -1,10 +1,14 @@
 const {chromium,webkit}=require('playwright'),fs=require('node:fs'),http=require('node:http'),assert=require('node:assert/strict');
 const mode=process.argv[2]||'msedge',touch=mode!=='msedge',wk=mode==='wk';
-const sizes=wk?[[390,844],[844,390],[375,667],[667,375],[768,1024],[1024,768],[820,1180],[1180,820],[1366,900]]:touch?[[360,800],[800,360],[320,568],[568,320],[412,915],[915,412],[600,960],[960,600],[800,1280],[1280,800]]:[[1024,600],[1280,720],[1366,768],[1440,900],[1920,1080]];
+const sizes=wk?[[375,635],[375,812],[390,844],[844,390],[375,667],[667,375],[768,1024],[1024,768],[820,1180],[1180,820],[1366,900]]:touch?[[360,800],[800,360],[320,568],[568,320],[412,915],[915,412],[600,960],[960,600],[800,1280],[1280,800]]:[[1024,600],[1280,720],[1366,768],[1440,900],[1920,1080]];
 let interrupted=false;
 const srv=http.createServer((q,r)=>{
  const f=q.url.slice(1)||'index.html';
  const type={'index.html':'text/html; charset=utf-8','manifest.webmanifest':'application/manifest+json','sw.js':'application/javascript','icon-192.png':'image/png','icon-512.png':'image/png'}[f];
+ if(/^media\/[a-zA-Z0-9_-]+\.(webp|json)$/.test(f)){
+   r.setHeader('Content-Type',f.endsWith('webp')?'image/webp':'application/json');
+   return fs.createReadStream('../手机部署包'+'/'+f).pipe(r);
+ }
  if(!type){r.writeHead(404);return r.end()}
  r.setHeader('Content-Type',type);
  if(f==='index.html'&&mode==='chrome'&&q.headers['sec-fetch-dest']==='empty'&&!interrupted){

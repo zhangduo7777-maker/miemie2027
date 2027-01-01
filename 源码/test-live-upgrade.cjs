@@ -9,6 +9,10 @@ const srv=http.createServer((req,res)=>{
  const name=req.url.split('?')[0].slice(1);
  if(name==='index.html'){res.writeHead(308,{Location:'/'});return res.end()}
  const type={'':'text/html; charset=utf-8','manifest.webmanifest':'application/manifest+json','sw.js':'application/javascript','icon-192.png':'image/png','icon-512.png':'image/png'};
+ if(/^media\/[a-zA-Z0-9_-]+\.(webp|json)$/.test(name)){
+   res.setHeader('Content-Type',name.endsWith('webp')?'image/webp':'application/json');
+   return fs.createReadStream(root+'/'+name).pipe(res);
+ }
  if(!Object.hasOwn(type,name)){res.writeHead(404);return res.end()}
  res.writeHead(200,{'Content-Type':type[name],'Cache-Control':'no-cache'});
  const f=path.join(root,name||'index.html');
@@ -38,7 +42,13 @@ const srv=http.createServer((req,res)=>{
    return {key,photo:await photo(id),raw:JSON.parse(localStorage.getItem(key)),coins:money(),xp:xp(),today:tasksOn(day).map(t=>[t.name,done(t,day)])};
   });
   const p=await open();
+  async function dismissGuide(){
+   const button=p.locator('#firstGuide[open] .gdFoot [data-guide=exit]');
+   if(await button.count())await button.tap();
+  }
+  await dismissGuide();
   await p.tap('[data-a=quickStart]');
+  await dismissGuide();
   await p.evaluate(async()=>{
    S.still=true;S.pet='小满';S.bank=200;S.name='小禾';
    const g=makeGoal('读完12本书',6);S.goals.push(g);rank14();
@@ -55,11 +65,11 @@ const srv=http.createServer((req,res)=>{
   root=path.resolve('../手机部署包');
   await p.evaluate(async()=>{const r=await navigator.serviceWorker.ready;await r.update()});
   // In WebKit a waiting worker can appear before the last cache write has landed.
-  await p.waitForFunction(async old=>{
+  await p.waitForFunction(async ([old,expected])=>{
    const next=(await caches.keys()).find(k=>k.startsWith('sheep14:')&&!old.includes(k));
    return next&&(await navigator.serviceWorker.getRegistration())?.waiting?.state==='installed'&&
-    (await (await caches.open(next)).keys()).length===4;
-  },previous,{polling:500,timeout:125000});
+    (await (await caches.open(next)).keys()).length===expected;
+  },[previous,4+fs.readdirSync(root+"/media").length],{polling:500,timeout:125000});
   const blank=await context.newPage();await p.close();
   // Allow the waiting worker to activate after the old tab closes, as in test-mobile.
   await blank.waitForTimeout(1800);

@@ -3,10 +3,11 @@
 const folios = Object.create(null);
 function loadFolios() {
   for (const key of ['hug', ...outfits]) {
-    const frames = FLIPS[key];
+    const entry = FLIPS[key], remote = !Array.isArray(entry);
+    const frames = remote ? entry.frames : entry;
     if (!frames || frames.length !== 16) continue;
     atlas[key] = frames[0][2];
-    folios[key] = frames.map(([dx, dy, url]) => {
+    folios[key] = frames.map(([dx, dy, url], index) => {
       let cached;
       return {
         dx,
@@ -17,25 +18,37 @@ function loadFolios() {
             cached.alt = '';
             cached.draggable = false;
             cached.className = 'inkFrame';
-            cached.src = url;
+            cached.src = url || frames[index][2];
           }
           return cached;
         },
       };
     });
+    if(remote)folios[key].pack=entry.pack;
   }
+}
+async function decodeSet14(key,set){
+  if(set.pack){
+    const response=await fetch(set.pack);
+    if(!response.ok)throw Error('Animation unavailable');
+    const rest=await response.json();
+    if(rest.length!==15)throw Error('Incomplete animation');
+    rest.forEach((src,i)=>FLIPS[key].frames[i+1][2]=src);
+    set.pack=null;
+  }
+  return Promise.all(set.map(frame=>frame.image.decode()));
 }
 function warmCostume(body) {
   const key = body?.dataset.look,
     set = folios[key];
   if (!set || set.decoding) return set?.decoding;
-  set.decoding = Promise.all(set.map((frame) => frame.image.decode()))
+  set.decoding = decodeSet14(key,set)
     .then(() => {
       set.warm = true;
       return true;
     })
     .catch(() => {
-      delete folios[key];
+      set.decoding=null; // A temporary network failure can be retried.
       return false;
     });
   return set.decoding;

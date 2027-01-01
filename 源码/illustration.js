@@ -185,6 +185,9 @@ for (let k of [1, 2])
 const rootID = (id) => id.replace(/^(sea_|moon_)/, '');
 
 async function loadArt() {
+  // The hosted build points to pre-cut images. No image download, Blob
+  // conversion or canvas allocation is required before the first render.
+  if(typeof MOBILE_ART14!=='undefined'){Object.assign(atlas,MOBILE_ART14);return}
   await Promise.all(
     ['room', 'sea', 'moon', 'coast', 'cosmos', 'sheep', 'dress', 'furn'].map(async (key) => {
       let url = URL.createObjectURL(

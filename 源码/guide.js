@@ -1,7 +1,7 @@
 // Keep UI preferences out of the journal, backups, and example session.
 const firstVisit14=(()=>{
  const dialog=document.createElement('dialog');
- dialog.id='firstGuide';dialog.setAttribute('aria-labelledby','guideTitle');
+ prepareDialog14(dialog);dialog.id='firstGuide';dialog.setAttribute('aria-labelledby','guideTitle');
  const seen=new Set();
  function marked(k){
   if(seen.has(k))return true;

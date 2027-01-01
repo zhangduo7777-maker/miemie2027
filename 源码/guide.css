@@ -52,3 +52,14 @@
  #firstGuide .gdFoot{display:flex;justify-content:center}
  #firstGuide .gdRow{flex:1}
 }
+
+/* Earlier WebKit treats an unopened dialog as an ordinary visible inline tag. */
+dialog:not([open]){display:none!important}
+body.modalOpen14{overflow:hidden}
+.modalShade14{position:fixed;inset:0;background:rgba(48,37,22,.49);z-index:2147483600}
+dialog.fallback14[open],#firstGuide.fallback14[open]{
+  position:fixed;display:block;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);
+  margin:0;max-height:86vh;max-height:86dvh;overflow:auto;z-index:2147483601;
+  -webkit-overflow-scrolling:touch;
+}
+#firstGuide.fallback14[open]{z-index:2147483603}

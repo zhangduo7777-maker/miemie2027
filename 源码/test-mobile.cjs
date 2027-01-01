@@ -2,6 +2,10 @@ const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),ass
 let upgrade=false;
 const srv=http.createServer((q,r)=>{
  let f=q.url.split('?')[0].slice(1)||'index.html';
+ if(/^media\/[a-zA-Z0-9_-]+\.(webp|json)$/.test(f)){
+   r.setHeader('Content-Type',f.endsWith('webp')?'image/webp':'application/json');
+   return fs.createReadStream('../手机部署包'+'/'+f).pipe(r);
+ }
  if(!['index.html','manifest.webmanifest','sw.js','icon-192.png','icon-512.png'].includes(f)){r.writeHead(404);return r.end()}
  r.setHeader('Content-Type',({'js':'application/javascript','html':'text/html; charset=utf-8','webmanifest':'application/manifest+json','png':'image/png'})[f.split('.').at(-1)]);
  if(f==='sw.js'&&upgrade){r.end(fs.readFileSync('../手机部署包/sw.js','utf8').replace(/version=prefix\+'[^']+'/,"version=prefix+'test-update'"));return}
@@ -30,7 +34,7 @@ try{
    const s=await page.evaluate(async()=>{let r=await navigator.serviceWorker.getRegistration();return [r?.waiting?.state,r?.active?.state,await caches.keys()]});
    if(i%20===0)console.log(mode,i,s);
    let a=s[2];const update=a.find(k=>k.endsWith(':test-update'));
-   const complete=update&&await page.evaluate(async k=>(await (await caches.open(k)).keys()).length===4,update);
+   const complete=update&&await page.evaluate(async k=>(await (await caches.open(k)).keys()).length===4+Object.keys(MOBILE_FILES14).length,update);
    if(complete&&a.includes('sheep13:keep')&&a.includes('another-app')&&(mode==='waiting'?s[0]==='installed':s[1]==='activated'&&a.filter(k=>k.startsWith('sheep14:')).length===1))return;
    await page.waitForTimeout(250)
   }

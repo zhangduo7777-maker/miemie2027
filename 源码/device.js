@@ -1,7 +1,10 @@
 const hosted=location.protocol!=='file:'&&!!document.querySelector('link[rel=manifest]'),
   recoveryKey=key+':copies:'+location.pathname;
 let devicePrompt,offlineReady=false,copyJob=Promise.resolve(),copyTimer,copyData,copyProblem=false;
-if(hosted&&'serviceWorker' in navigator){
+// Keep worker functions in a function scope. Older JavaScriptCore loses
+// block-scoped bindings captured by functions declared in a top-level if.
+function startOffline14(){
+  if(!hosted||!('serviceWorker' in navigator))return;
   const sw=navigator.serviceWorker;
   let pending,attempt=0;
   function confirmReady(){
@@ -21,7 +24,7 @@ if(hosted&&'serviceWorker' in navigator){
       const prefix='sheep14:'+reg.scope+':';
       const names=(await caches.keys()).filter(k=>k.startsWith(prefix));
       if(names.length!==1)return;
-      const paths=[names[0].startsWith(prefix+'cf-')?'./':'index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+      const paths=[names[0].startsWith(prefix+'cf-')?'./':'index.html','manifest.webmanifest','icon-192.png','icon-512.png',...Object.keys(MOBILE_FILES14)];
       let cache=await caches.open(names[0]);
       // After an upgrade WebKit can acknowledge puts on an empty cache
       // without retaining them. Reopen only this site's empty shell.
@@ -37,6 +40,7 @@ if(hosted&&'serviceWorker' in navigator){
         const r=await fetch(url,{cache:'reload'});
         if(!r.ok||r.redirected)return;
         const bytes=await r.arrayBuffer();
+        if(MOBILE_FILES14[path]&&MOBILE_FILES14[path]!==bytes.byteLength)return;
         if(!bytes.byteLength||token!==attempt||reg.waiting||reg.installing||worker!==sw.controller)return;
         if(path===paths[0]&&!new TextDecoder().decode(bytes.slice(-96)).trim().endsWith('</html>'))return;
         await cache.put(url,new Response(bytes,{headers:{'Content-Type':r.headers.get('Content-Type')}}));
@@ -97,6 +101,8 @@ if(hosted&&'serviceWorker' in navigator){
   refreshOffline();
 
 }
+// Local storage and the UI must still work if workers are unavailable.
+try{startOffline14()}catch(error){console.warn('离线缓存暂不可用',error)}
 function queueSafetyCopy(raw){
   if(demo||S.step!==6)return;
   copyData=raw;clearTimeout(copyTimer);copyTimer=setTimeout(flushCopy,550);

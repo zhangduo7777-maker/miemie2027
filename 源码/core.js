@@ -3,6 +3,46 @@ const $ = (s) => document.querySelector(s),
   app = $('#app'),
   sheet = $('#sheet'),
   notice = $('#notice');
+// iOS 15.0–15.3 and older embedded browsers. Only plain journal
+// objects and arrays are cloned here (the same schema as a JSON backup).
+if(typeof window.structuredClone!=='function')window.structuredClone=value=>
+  value===undefined?value:JSON.parse(JSON.stringify(value));
+if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{
+  configurable:true,writable:true,value:function(i){
+    i=Math.trunc(Number(i)||0);return this[i<0?this.length+i:i];
+  }
+});
+// Apply the fallback only to our two dialogs, leaving native modal handling intact.
+function prepareDialog14(el){
+  if(typeof el.showModal==='function'&&typeof el.close==='function')return;
+  const shade=document.createElement('div');
+  shade.className='modalShade14';
+  el.classList.add('fallback14');
+  el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+  el.setAttribute('tabindex','-1');
+  let prev;
+  el.showModal=()=>{
+    if(el.hasAttribute('open'))return;
+    prev=document.activeElement;
+    el.parentNode.insertBefore(shade,el);
+    el.setAttribute('open','');el.open=true;
+    document.body.classList.add('modalOpen14');
+    el.focus({preventScroll:true});
+  };
+  el.close=()=>{
+    if(!el.hasAttribute('open'))return;
+    el.removeAttribute('open');el.open=false;shade.remove();
+    document.body.classList.toggle('modalOpen14',!!document.querySelector('dialog[open]'));
+    if(prev&&prev.isConnected)prev.focus({preventScroll:true});
+    setTimeout(()=>el.dispatchEvent(new Event('close')),0);
+  };
+  el.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    e.preventDefault();
+    if(el.dispatchEvent(new Event('cancel',{cancelable:true})))el.close();
+  });
+}
+prepareDialog14(sheet);
 const E = (x) =>
   String(x ?? '').replace(
     /[&<>"']/g,

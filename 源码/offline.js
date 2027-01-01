@@ -1,21 +1,29 @@
 const prefix='sheep14:'+self.registration.scope+':',version=prefix+'@VERSION@';
-const files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(k=>new URL(k,self.registration.scope).href);
+const media14=/*@ASSETS@*/{};
+const files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png',...Object.keys(media14)].map(k=>new URL(k,self.registration.scope).href);
 
 // Keep the previous worker and its cache in service until every new resource
 // is fully written. Some WebKit builds resolve addAll before a large body is available.
 async function prepareShell(){
   const cache=await caches.open(version);
-  for(const url of files){
+  const queue=files.slice();
+  async function download(){
+   while(queue.length){
+    const url=queue.shift();
     if(await cache.match(url))continue;
     const r=await fetch(url,{cache:'reload'});
     if(!r.ok||r.redirected)throw Error('Resource unavailable: '+url);
     const body=await r.arrayBuffer();
+    const size=media14[url.slice(self.registration.scope.length)];
+    if(size&&body.byteLength!==size)throw Error('Incomplete media: '+url);
     if(!body.byteLength)throw Error('Empty resource: '+url);
     if(url===files[0]&&!new TextDecoder().decode(body.slice(-96)).trim().endsWith('</html>'))
       throw Error('Incomplete page');
     await cache.put(url,new Response(body,{headers:{'Content-Type':r.headers.get('Content-Type')}}));
     if(!(await cache.match(url)))throw Error('Resource not persisted: '+url);
+   }
   }
+  await Promise.all(Array.from({length:4},download));
 }
 self.addEventListener('install',e=>e.waitUntil(prepareShell()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
