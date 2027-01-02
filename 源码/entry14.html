@@ -1,0 +1,129 @@
+<style>
+#entry14{
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  box-sizing:border-box;align-items:center;justify-content:center;padding:24px 16px;
+  padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  background:radial-gradient(ellipse at center,#fffcf0b8,transparent 77%),
+    repeating-linear-gradient(0deg,#efba6021 0 18px,transparent 18px 36px),
+    repeating-linear-gradient(90deg,#efba6021 0 18px,transparent 18px 36px),#fff8e8;
+  font:16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:#51351f;text-align:center
+}
+#entry14 *{box-sizing:border-box}
+#entry14 form{width:100%;max-width:388px;background:#fffcf2;border:2px solid #ad8154;
+  border-radius:27px;overflow:hidden;box-shadow:0 5px #b7865352,0 16px 40px #955b231c;margin:0}
+#entry14 .meadow{position:relative;background:#f5dfaa url("media/world13.webp") .3% .3%/201% 201% no-repeat;
+  border-bottom:2px solid #ba9065;aspect-ratio:1.78}
+#entry14 .meadow img{position:absolute;width:39%;bottom:1%;left:30.5%;filter:drop-shadow(0 4px 2px #75451e30)}
+#entry14 .paper14{padding:21px 8% 24px}
+#entry14 h1{font-size:26px;line-height:1.35;margin:0 0 6px;letter-spacing:2px;color:#395f46}
+#entry14 label{display:block;color:#6b503b;font-size:15px;margin:0 0 18px;font-weight:500}
+#entry14 .code14{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:276px;margin:auto}
+#entry14 .code14 span{display:grid;place-items:center;height:60px;border-radius:15px;border:2px solid #d8bf99;
+  font:700 29px/1 system-ui,sans-serif;background:#fffef8;box-shadow:inset 0 2px 4px #74492309}
+#entry14 .code14 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:20px;cursor:text;z-index:1}
+#entry14 .code14:focus-within span.next{background:#f5faeb;border-color:#467552;box-shadow:0 0 0 3px #60805a26}
+#entry14 input[aria-invalid=true] ~ span{border-color:#b35438}
+#entry14 button{display:block;border-radius:16px;background:#ffd16a;color:#513317;border:2px solid #aa783a;
+  width:100%;min-height:52px;box-shadow:0 4px #a86d32;cursor:pointer;line-height:1.4;
+  font-family:inherit;font-size:18px;font-weight:700;padding:9px 10px}
+#entry14 button:active{transform:translateY(2px);box-shadow:0 2px #a86d32}
+#entry14 button:disabled{opacity:.75;cursor:wait}
+#entry14 .feedback{color:#a13624;font-size:14px;min-height:28px;line-height:1.45;margin:7px 0 0}
+#entry14 .remember{font-size:13px;margin:17px 0 0;color:#796047}
+@media(max-height:620px){#entry14{padding:12px 16px}#entry14 .meadow{aspect-ratio:2.6;background-size:201% auto;background-position:.3% 16%}
+#entry14 .meadow img{width:31%;left:34.5%}#entry14 .paper14{padding:14px 7% 16px}#entry14 label{margin-bottom:11px}}
+@media(max-height:460px){#entry14 .meadow{display:none}}
+</style>
+<div id="entry14">
+ <form novalidate>
+  <div class="meadow"><img src="@@PORTRAIT@@" alt=""></div>
+  <div class="paper14">
+   <h1>小羊手账</h1>
+   <label for="entryCode14">请输入 4 位验证码，进入营地</label>
+   <div class="code14">
+    <input id="entryCode14" type="text" inputmode="numeric" pattern="[0-9]{4}" autocomplete="one-time-code"
+      aria-describedby="entryMsg14" required spellcheck="false" enterkeyhint="go" maxlength="4">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+   </div>
+   <div id="entryMsg14" class="feedback" role="status" aria-live="polite"></div>
+   <button type="submit">进入营地</button>
+   <p class="remember">验证后，下次用这个浏览器可直接进入</p>
+   <noscript>请开启浏览器的 JavaScript 后再试。</noscript>
+  </div>
+ </form>
+</div>
+<script>
+(function(){
+  const panel=document.getElementById('entry14'),form=panel.querySelector('form');
+  const field=form.querySelector('input'),boxes=form.querySelectorAll('.code14 span');
+  const submit=form.querySelector('button'),hint=document.getElementById('entryMsg14');
+  const salt='688b0d5eb52db8770565c044ab5ff2a3';
+  const expected='4540b23df3cb3d6af728ad1cf80e55073562a15407e63220e2ff97225a1db3bb';
+  const storageKey='sheep.2027.entry.'+expected.slice(0,16);
+  const stores=['localStorage','sessionStorage'];
+  let running=false,installEvent;
+  function rememberPrompt(event){event.preventDefault();installEvent=event}
+  function enter(){
+    if(running)return;
+    running=true;
+    window.removeEventListener('beforeinstallprompt',rememberPrompt);
+    field.value='';
+    panel.remove();
+    const opening=document.getElementById('app');
+    opening.hidden=false;
+    const run=()=>{
+      const source=document.getElementById('journalSource14');
+      const script=document.createElement('script');
+      script.textContent=source.textContent;
+      source.replaceWith(script);
+      if(installEvent)window.dispatchEvent(installEvent);
+    };
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});
+    else run();
+  }
+  for(const name of stores)try{if(window[name].getItem(storageKey)==='1')return enter()}catch{}
+  window.addEventListener('beforeinstallprompt',rememberPrompt);
+  function digits(text){
+    return text.replace(/[０-９]/g,n=>String(n.charCodeAt(0)-65296)).replace(/[^0-9]/g,'');
+  }
+  function paint(){
+    const value=field.value=digits(field.value);
+    boxes.forEach((slot,i)=>{
+      slot.textContent=value[i]||'';
+      slot.classList.toggle('next',i===Math.min(3,value.length));
+    });
+    field.removeAttribute('aria-invalid');hint.textContent='';
+  }
+  function error(message){
+    field.readOnly=false;submit.disabled=false;submit.textContent='进入营地';
+    field.setAttribute('aria-invalid','true');hint.textContent=message;
+    field.focus();
+  }
+  field.addEventListener('input',paint);
+  field.addEventListener('click',()=>field.setSelectionRange(field.value.length,field.value.length));
+  field.addEventListener('paste',e=>{
+    if(!e.clipboardData||field.readOnly)return;
+    const code=digits(e.clipboardData.getData('text'));
+    if(code.length===4){e.preventDefault();field.value=code;paint()}
+    else if(code.length>4){e.preventDefault();error('请只粘贴 4 位数字')}
+  });
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(running||submit.disabled)return;
+    paint();
+    if(field.value.length!==4)return error('请填完整 4 位验证码');
+    field.readOnly=true;submit.disabled=true;submit.textContent='正在验证…';
+    let hash;
+    try{
+      const bytes=new TextEncoder();
+      const material=await crypto.subtle.importKey('raw',bytes.encode(field.value),'PBKDF2',false,['deriveBits']);
+      const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes.encode(salt),iterations:600000},material,256);
+      hash=Array.from(new Uint8Array(bits),v=>v.toString(16).padStart(2,'0')).join('');
+    }catch{return error('当前浏览器无法验证，请用系统浏览器打开')}
+    if(hash!==expected){field.value='';paint();return error('验证码不对，请重新输入')}
+    for(const name of stores)try{window[name].setItem(storageKey,'1');break}catch{}
+    enter();
+  });
+  paint();
+})();
+</script>

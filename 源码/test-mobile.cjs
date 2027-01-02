@@ -17,7 +17,7 @@ try{
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
  const ctx=await b.newContext({isMobile:true,hasTouch:true,viewport:{width:375,height:812}}),p=await ctx.newPage();
  p.setDefaultTimeout(45000);p.setDefaultNavigationTimeout(110000);let errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto('http://127.0.0.1:'+srv.address().port+'/',{waitUntil:'commit'});
+ await p.goto('http://127.0.0.1:'+srv.address().port+'/',{waitUntil:'commit'});await require('./test-entry.cjs')(p);
  await p.waitForSelector('.welcome',{timeout:110000});console.log('loaded',await p.evaluate(()=>[hosted,!!navigator.serviceWorker,typeof structuredClone]));await p.waitForFunction(()=>offlineReady&&navigator.serviceWorker.controller!==null);
  await p.tap('#firstGuide .gdFoot [data-guide=exit]');await p.tap('[data-a=quickStart]');await p.tap('#firstGuide .gdFoot [data-guide=exit]');await p.tap('[data-a=addToday]');await p.fill('dialog [name=name]','读书 20 分钟');await p.tap('dialog [type=submit]');
  console.log('cached',await p.evaluate(async()=>[navigator.serviceWorker.controller?.state,!!(await caches.match('./index.html'))]));// Stop the only content source in WebKit. Playwright's offline emulation can abort even cached navigations there.

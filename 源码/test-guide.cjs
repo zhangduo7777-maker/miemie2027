@@ -43,7 +43,7 @@ const wk=process.argv.includes('wk'),live=process.env.CHECK_URL,shots=process.en
    const g=p.locator('#firstGuide[open]'),button=s=>g.locator('[data-guide="'+s+'"]').last(),tap=s=>button(s).tap();
    const snap=async suffix=>{if(shots)await p.screenshot({path:path.join(shots,name+suffix+'.png')})};
    const bounds=async()=>assert(await g.evaluate(e=>e.scrollWidth<=e.clientWidth+2&&e.getBoundingClientRect().bottom<=innerHeight+1),name);
-   await p.goto(site,{waitUntil:'commit',timeout:150000});await p.waitForSelector('.welcome',{timeout:155000});
+   await p.goto(site,{waitUntil:'commit',timeout:150000});await require('./test-entry.cjs')(p);await p.waitForSelector('.welcome',{timeout:155000});
    if(['standalone','display','related'].includes(name)){
     assert.equal(await g.count(),0);assert(await p.evaluate(()=>localStorage.getItem(key+'.ui.installed')==='1'));
    }else{

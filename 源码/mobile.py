@@ -68,6 +68,13 @@ def mobile():
  addEventListener('online',()=>{if(box.isConnected&&!link.hidden)slow()});
 })();
 </script>"""
+    # Hosted entry only. Keep the journal code inert until verification succeeds.
+    entry=(SOURCE/'entry14.html').read_text(encoding='utf-8-sig').replace(
+        '@@PORTRAIT@@',flips['berry']['frames'][0][2])
+    boot=boot.replace('<div id="app">','<div id="app" hidden>').replace('<script>',entry+'<script>',1)
+    rest=rest.replace('<script>const ART=', '<script type="text/plain" id="journalSource14">const ART=',1)
+    rest=rest.replace('</script><script>',chr(10),1)
+    assert rest.count('id="journalSource14"')==1 and '<script>' not in rest
     page=head+boot+"<style>"+css+"</style><dialog"+rest
     (SITE/"index.html").write_bytes(page.encode())
     (SITE/"manifest.webmanifest").write_bytes(json.dumps(manifest,ensure_ascii=False).encode())

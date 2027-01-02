@@ -25,7 +25,7 @@ const server=http.createServer((req,res)=>{
     delete HTMLDialogElement.prototype.showModal;delete HTMLDialogElement.prototype.close;
   }
  });
- await page.goto(url,{waitUntil:'domcontentloaded'});
+ await page.goto(url,{waitUntil:'domcontentloaded'});await require('./test-entry.cjs')(page);
  const tap=s=>page.tap(s),exit=()=>tap('#firstGuide .gdFoot [data-guide=exit]');
  await exit();await tap('[data-a=quickStart]');await exit();
  await tap('[data-a=addToday]');await page.fill('dialog [name=name]','兼容测试');

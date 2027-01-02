@@ -31,6 +31,7 @@ const srv=http.createServer((req,res)=>{
    let tab=await context.newPage();tab.on('pageerror',e=>errors.push(e.message));
    await tab.clock.setFixedTime(new Date('2027-02-03T10:00:00'));
    await tab.goto(url,{waitUntil:'domcontentloaded',timeout:150000});
+   if(await tab.locator('#entry14').count())await require('./test-entry.cjs')(tab);
    await tab.waitForFunction(()=>typeof offlineReady!=='undefined'&&offlineReady,null,{polling:250}).catch(async err=>{
     console.error(errors.slice(0,2));console.error(await tab.evaluate(async()=>[document.title,document.readyState,typeof offlineReady,typeof offlineReady!=='undefined'&&offlineReady,navigator.serviceWorker.controller?.state,await caches.keys(),document.querySelectorAll('.agendaItem').length]));
     throw err;

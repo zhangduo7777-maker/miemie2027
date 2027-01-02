@@ -41,3 +41,5 @@ node test-final.cjs 和 node test-final.cjs wk 核对五页首屏、临界宽度
 
 
 手机端启动不再等待图集解码。改动原始家具、服饰或小羊图集时，在源码目录用装有 Playwright 和 Edge 的 Node 环境运行 node mobile-art.cjs 再执行 python package.py。常规构建直接使用 art/mobile13.json。不要删除 media 目录，其中的图像和动作文件会参与离线预缓存。
+
+手机部署包首次进入时显示四位验证码页。通过状态按浏览器单独保存，原有手账存档和导出结构不变。入口样式与校验在 entry14.html，单文件使用包保持原有启动方式。运行手机相关测试时，在本地环境变量 ENTRY_CODE 中提供当前验证码，避免写入测试文件。
